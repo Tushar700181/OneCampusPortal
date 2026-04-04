@@ -691,6 +691,8 @@
         if (statLabel) statLabel.innerText = 'Active Drives';
         const statVal = document.getElementById('stat-total-offers');
         if (statVal) statVal.innerText = drives.length;
+        const statSub = statVal?.parentElement?.querySelector('.text-xs');
+        if (statSub) statSub.innerText = 'Drives Now Live';
       } catch (err) {
         console.error('Error fetching drives:', err);
       }
@@ -848,8 +850,6 @@
         
         // Update summary cards
         const summary = stats.summary || {};
-        // document.getElementById('stat-total-offers').innerText = summary.totalOffers || 0;
-        // document.getElementById('label-total-offers').innerText = `Total Offers ${summary.latestYear || ''}`;
         document.getElementById('stat-highest-pkg').innerText = summary.highestPackage || '₹0 LPA';
         document.getElementById('stat-avg-pkg').innerText = summary.averagePackage || '₹0 LPA';
         document.getElementById('stat-companies').innerText = summary.companiesVisited || 0;
@@ -862,11 +862,15 @@
           chartContainer.innerHTML = stats.yearlyOffers.map(o => `
             <div class="flex flex-col items-center justify-end flex-1 h-full gap-2 relative">
               <div class="w-full max-w-[60px] flex items-end justify-center" style="height: 100%">
-                <div class="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-lg transition-all shadow-md relative group hover:scale-105 hover:from-emerald-500 hover:to-emerald-300" style="height: ${Math.max(5, (o.offers / maxVal) * 100)}%">
-                    <span class="absolute -top-7 left-1/2 -translate-x-1/2 text-xs font-black text-slate-700">${o.offers}</span>
+                <div class="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-lg transition-all duration-500 shadow-md relative group hover:from-emerald-500 hover:to-emerald-300 transform origin-bottom hover:scale-x-105" 
+                     style="height: ${Math.max(5, (o.offers / maxVal) * 100)}%">
+                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-sm z-20">
+                      ${o.offers} Offers
+                    </div>
+                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-black text-slate-600 group-hover:opacity-0 transition-opacity">${o.offers}</span>
                 </div>
               </div>
-              <span class="text-xs text-slate-500 font-bold">${o.year}</span>
+              <span class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">${o.year}</span>
             </div>
           `).join('');
         }
