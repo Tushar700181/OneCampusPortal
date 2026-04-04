@@ -111,6 +111,22 @@ router.post('/apply', authenticate, upload.single('resume'), async (req, res) =>
     }
 });
 
+// GET /api/placements/my-applications - Fetch applications for the authenticated student
+router.get('/my-applications', authenticate, async (req, res) => {
+    try {
+        const userId = req.user._id;
+        const applications = await collections.getDB()
+            .collection('applications')
+            .find({ userId: new ObjectId(userId) })
+            .sort({ appliedAt: -1 })
+            .toArray();
+        res.json(applications);
+    } catch (err) {
+        console.error('Fetch my-applications error:', err);
+        res.status(500).json({ success: false, message: 'Error fetching applications' });
+    }
+});
+
 // GET /api/placements/drives - Fetch all drives
 router.get('/drives', async (req, res) => {
     try {

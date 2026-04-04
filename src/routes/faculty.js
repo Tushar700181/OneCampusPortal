@@ -25,11 +25,16 @@ async function getActivePeriod(now) {
 }
 
 // ─── HELPER: Resolve faculty status at a given time ──────────────────────────
-async function getFacultyStatus(facultyId, now) {
+async function getFacultyStatus(facultyId, now, manualStatus = 'Auto') {
+    // If manual status is explicitly set and NOT 'Auto', return it immediately
+    if (manualStatus && manualStatus !== 'Auto') {
+        return { status: manualStatus, detail: 'Manual', period: null };
+    }
+
     const activePeriod = await getActivePeriod(now);
     
     if (!activePeriod) {
-        return { status: 'Available', detail: null, period: null };
+        return { status: 'Available', detail: 'Off Hours', period: null };
     }
 
     // Day mapping: 0=Sun, 1=Mon...
@@ -57,7 +62,7 @@ async function getFacultyStatus(facultyId, now) {
         }
 
         return {
-            status: slot.type === 'meeting' ? 'In Meeting' : 'In Class',
+            status: slot.type === 'meeting' ? 'In Meeting' : 'Busy',
             period: activePeriod,
             type: slot.type,
             label: slot.label,
@@ -111,7 +116,7 @@ router.get('/status', async (req, res) => {
                 };
             }
 
-            const availability = await getFacultyStatus(faculty._id.toString(), now);
+            const availability = await getFacultyStatus(faculty._id.toString(), now, faculty.manualStatus || 'Auto');
 
             // Mask room for students
             if (requesterRole === 'student' && availability.classroom) {
@@ -218,7 +223,7 @@ router.get('/:id/timetable', async (req, res) => {
         });
 
         // Current status
-        const currentStatus = await getFacultyStatus(id, new Date());
+        const currentStatus = await getFacultyStatus(id, new Date(), faculty.manualStatus || 'Auto');
         if (requesterRole === 'student') {
             delete currentStatus.label;
             delete currentStatus.classroom;
@@ -277,6 +282,32 @@ router.post('/appointments/request', async (req, res) => {
         res.json({ success: true, message: 'Appointment request submitted' });
     } catch (err) {
         console.error('Appointment request error:', err);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
+
+// ─── POST /api/faculty/update-manual-status ──────────────────────────────────
+// Faculty can manually set their status or set to 'Auto'
+router.post('/update-manual-status', async (req, res) => {
+    try {
+        const { facultyId, status } = req.body;
+        if (!facultyId || !status) {
+            return res.status(400).json({ success: false, message: 'Missing facultyId or status' });
+        }
+
+        const validStatuses = ['Auto', 'Available', 'Busy', 'In Meeting', 'Not Available'];
+        if (!validStatuses.includes(status)) {
+            return res.status(400).json({ success: false, message: 'Invalid status value' });
+        }
+
+        await collections.users().updateOne(
+            { _id: new ObjectId(facultyId) },
+            { $set: { manualStatus: status } }
+        );
+
+        res.json({ success: true, message: 'Status updated successfully' });
+    } catch (err) {
+        console.error('Status update error:', err);
         res.status(500).json({ success: false, message: 'Server error' });
     }
 });

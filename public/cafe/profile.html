@@ -38,7 +38,11 @@
 
             <header class="top-header">
                 <div class="header-text">
-                    <span class="date" id="currentDate">June 15, 2023</span>
+                    <span class="date" id="currentDate"><span id="currentDate"></span>
+    <script>
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    </script>
+</span>
                     <h1>Campus<span>eats</span></h1>
                 </div>
             </header>
@@ -267,7 +271,10 @@
             try {
                 const res = await fetch(`/api/auth/locations/${userId}`, {
                     method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-user-id': userId
+                    },
                     body: JSON.stringify({ label, address })
                 });
 
@@ -297,7 +304,8 @@
 
             try {
                 const res = await fetch(`/api/auth/locations/${userId}/${locationId}`, {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: { 'x-user-id': userId }
                 });
 
                 const data = await res.json();
@@ -319,7 +327,10 @@
             try {
                 const res = await fetch('/api/auth/locations/active', {
                     method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'x-user-id': userId
+                    },
                     body: JSON.stringify({ userId, locationId: locId })
                 });
 
@@ -350,7 +361,9 @@
 
         async function fetchStats() {
             try {
-                const res = await fetch(`/api/orders/my/${userId}`);
+                const res = await fetch(`/api/orders/my/${userId}`, {
+                    headers: { 'x-user-id': userId }
+                });
                 const data = await res.json();
                 if (data.success) {
                     document.getElementById('totalOrdersCount').innerText = data.orders.length;
@@ -362,7 +375,9 @@
 
         async function fetchFavorites() {
             try {
-                const res = await fetch(`/api/auth/favorites/${userId}`);
+                const res = await fetch(`/api/auth/favorites/${userId}`, {
+                    headers: { 'x-user-id': userId }
+                });
                 const data = await res.json();
                 const grid = document.querySelector('.fav-grid');
 

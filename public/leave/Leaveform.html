@@ -152,8 +152,8 @@
        </div>
       </div>
       <div class="flex items-center gap-4">
-        <div id="form-status" class="status-badge px-4 py-2 rounded-full font-semibold text-sm flex items-center gap-2 bg-orange-100 text-orange-700">
-          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span> Incomplete
+        <div id="form-status" class="status-badge px-4 py-2 rounded-full font-semibold text-sm flex items-center gap-2 bg-emerald-100 text-emerald-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Active
         </div>
         <a href="../landing/index.html" class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 rounded-full text-slate-600 hover:bg-slate-50 transition-all font-bold text-sm shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
@@ -312,6 +312,19 @@
                 document.getElementById('cell_no').value = '';
                 document.getElementById('mobile').value = '';
                 document.getElementById('parent_phone').value = '';
+
+                // NEW: Set Real-time Defaults for Leave Details (Phase 12)
+                const now = new Date();
+                const todayStr = now.toISOString().split('T')[0];
+                const timeStr = now.toTimeString().slice(0, 5); // HH:MM
+
+                if (!document.getElementById('leaving_date').value) {
+                    document.getElementById('leaving_date').value = todayStr;
+                    document.getElementById('absence_from').value = todayStr;
+                }
+                if (!document.getElementById('out_time').value) {
+                    document.getElementById('out_time').value = timeStr;
+                }
             }
         } catch (err) {
             console.error("Profile load error:", err);
@@ -368,7 +381,7 @@
                         <div class="history-card bg-white p-6 rounded-2xl border-l-4 ${getStatusBorder(h.status)} shadow-sm hover:shadow-md transition-all">
                             <div class="flex justify-between items-start mb-4">
                                 <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">${new Date(h.leaving_date).toLocaleDateString()}</span>
-                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase ${getStatusClass(h.status)}">${h.status}</span>
+                                <span class="px-3 py-1 rounded-full text-[10px] font-extrabold uppercase ${getStatusClass(h.status)}">${h.status === 'Incomplete' ? 'Active' : h.status}</span>
                             </div>
                             <h4 class="font-bold text-gray-800 mb-1">${h.reason_for_leave || h.rebate_reason || 'Personal Leave'}</h4>
                             <p class="text-sm text-gray-500 mb-2">${h.total_days} days • Expect Return: ${new Date(h.expected_return_date).toLocaleDateString()}</p>
@@ -445,6 +458,25 @@
             btn.innerHTML = originalText;
             return;
         }
+
+        // Set hard defaults if empty
+        const now = new Date();
+        if (!document.getElementById('leaving_date').value) {
+            document.getElementById('leaving_date').value = now.toISOString().split('T')[0];
+            document.getElementById('absence_from').value = now.toISOString().split('T')[0];
+        }
+        if (!document.getElementById('out_time').value) { // Changed from 'leaving_time' to 'out_time'
+            document.getElementById('out_time').value = now.toTimeString().slice(0, 5); // Changed from 'leaving_time' to 'out_time'
+        }
+
+        // DEFAULT VALUES for Date and Time (Phase 10 Hardcoded Defaults) - Removed as now handled by 'if empty'
+        // const now = new Date(); // Already defined above
+        // const todayStr = now.toISOString().split('T')[0]; // Already handled above
+        // const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); // HH:MM // Already handled above
+
+        // leavingDate.value = todayStr; // Already handled above
+        // absenceFrom.value = todayStr; // Already handled above
+        // document.getElementById('out_time').value = timeStr; // Already handled above
 
         const formData = {
             userId: userSummary.id,

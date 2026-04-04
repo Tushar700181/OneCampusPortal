@@ -189,6 +189,30 @@
         </div>
     </section>
 
+    <!-- Faculty Status Management (Only for Faculty) -->
+    <section id="statusManagementSection" class="container" style="display:none; margin-bottom: 2rem;">
+        <div style="background: white; padding: 1.5rem; border-radius: 1.5rem; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <h3 style="margin:0; color: #1e293b; font-size: 1.1rem; font-weight: 700;">Manage Your Status</h3>
+                    <p style="margin:0.2rem 0 0; color: #64748b; font-size: 0.85rem;">Toggle between automatic timetable sync or manual override.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <select id="myStatusSelect" onchange="updateMyStatus()" style="padding: 0.6rem 1rem; border-radius: 0.8rem; border: 1.5px solid #cbd5e1; font-weight: 600; outline: none; transition: border-color 0.2s;">
+                        <option value="Auto">Auto (Follow Timetable)</option>
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                        <option value="In Meeting">In Meeting</option>
+                        <option value="Not Available">Not Available</option>
+                    </select>
+                    <div id="myStatusIndicator" style="padding: 0.4rem 1rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">
+                        Syncing...
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <nav class="sticky-nav">
         <div class="container">
             <ul id="dept-nav"></ul>
@@ -219,26 +243,68 @@
     </div>
 
     <script>
+        const session = JSON.parse(localStorage.getItem('onecampus_user') || '{}');
+        const userRole = session.role || 'student';
+        const userId = session.id || session._id;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const roleBadge = document.getElementById('roleDisplay');
+            if (userRole === 'faculty') {
+                roleBadge.innerText = "Faculty Admin View";
+                roleBadge.className = 'role-tag role-faculty';
+                document.getElementById('statusManagementSection').style.display = 'block';
+                loadMyStatus();
+            } else if (userRole === 'admin') {
+                roleBadge.innerText = "System Admin View";
+                roleBadge.className = 'role-tag role-student';
+            } else {
+                roleBadge.innerText = "Student View";
+                roleBadge.className = 'role-tag role-student';
+            }
+            loadFaculty();
+        });
+
+        async function loadMyStatus() {
+            try {
+                const res = await fetch(`/api/auth/profile/${userId}`);
+                const data = await res.json();
+                if (data.success) {
+                    const status = data.user.manualStatus || 'Auto';
+                    document.getElementById('myStatusSelect').value = status;
+                    updateIndicatorUI(status);
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function updateIndicatorUI(status) {
+            const ind = document.getElementById('myStatusIndicator');
+            ind.innerText = status;
+            if (status === 'Available' || status === 'Auto') {
+                ind.style.background = '#dcfce7'; ind.style.color = '#166534';
+            } else {
+                ind.style.background = '#fee2e2'; ind.style.color = '#991b1b';
+            }
+        }
+
+        async function updateMyStatus() {
+            const status = document.getElementById('myStatusSelect').value;
+            updateIndicatorUI(status); // Optimistic UI
+            try {
+                const res = await fetch('/api/faculty/update-manual-status', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ facultyId: userId, status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadFaculty(); // Refresh the grid to show new status
+                } else {
+                    alert("Error: " + data.message);
+                }
+            } catch (e) { alert("Network error updating status"); }
+        }
+
         let allFaculty = [];
-
-        // ── Read role from the real session key ──
-        const _session = JSON.parse(localStorage.getItem('onecampus_user') || '{}');
-        const userRole = _session.role || 'student'; // 'student' | 'faculty' | 'admin' | 'tpo'
-
-        // Admin (Academic) → send to the admin grid immediately
-        if (userRole === 'admin' && _session.department === 'Academic') {
-            window.location.href = '/faculty/Admin_Grid.html';
-        }
-
-        // Update role badge
-        const roleDisplay = document.getElementById('roleDisplay');
-        if (userRole === 'faculty') {
-            roleDisplay.textContent = 'Faculty View';
-            roleDisplay.className = 'role-tag role-faculty';
-        } else {
-            roleDisplay.textContent = 'Student View';
-            roleDisplay.className = 'role-tag role-student';
-        }
 
         async function loadFaculty() {
             try {
@@ -330,7 +396,7 @@
                             return `
                                 <div class="faculty-card" onclick="openModal('${f._id}')">
                                     <div class="card-top">
-                                        <img class="card-image" src="https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName)}&background=random" alt="${f.fullName}">
+                                        <img class="card-image" src="${f.profilePic || `https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.|Mrs\.)\s*/i, ''))}&background=random`}" alt="${f.fullName}">
                                         <div class="faculty-header-info">
                                             <h3>${f.fullName}</h3>
                                             <p>${f.designation || ''}</p>
@@ -340,7 +406,7 @@
                                         <li><i class="fas fa-envelope"></i> ${f.email}</li>
                                         <li><i class="fas fa-door-open"></i> Cabin: ${f.cabin || 'N/A'}</li>
                                         <li><i class="fas fa-microscope"></i> ${f.focusAreas || 'N/A'}</li>
-                                        <li style="justify-content:space-between;margin-top:1rem;">
+                                        <li style="display:flex; align-items:center; gap:0.75rem; margin-top:1rem;">
                                             <div style="display:flex;flex-direction:column;">
                                                 <span style="font-weight:600">Status</span>
                                                 ${f.availability.substituteName ? `<div class="sub-badge" style="margin-top:.2rem;"><i class="fas fa-exchange-alt"></i> Sub: ${f.availability.substituteName}</div>` : ''}

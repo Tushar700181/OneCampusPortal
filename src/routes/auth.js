@@ -3,6 +3,75 @@ const router = express.Router();
 const { ObjectId } = require('mongodb');
 const { collections } = require('../config/db');
 const { hashPassword, comparePassword } = require('../utils/authUtils');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
+const bcrypt = require('bcryptjs'); // Added bcrypt for faculty stub activation
+
+// Helper to determine if a signup should update a stub or create new
+async function handleFacultySignup(usersCollection, signupData) {
+    const existingStub = await usersCollection.findOne({ 
+        email: signupData.email.toLowerCase(), 
+        role: 'faculty',
+        password: { $exists: false } // Check for accounts without a password
+    });
+
+    if (existingStub) {
+        // Update the stub with full details and password
+        const hashedPassword = await bcrypt.hash(signupData.password, 10); // Use bcrypt for hashing
+        await usersCollection.updateOne(
+            { _id: existingStub._id },
+            { 
+                $set: { 
+                    password: hashedPassword,
+                    fullName: signupData.fullName,
+                    idNumber: signupData.idNumber,
+                    dob: new Date(signupData.dob), // Ensure dob is a Date object
+                    phone: signupData.phone,
+                    gender: signupData.gender,
+                    address: signupData.address,
+                    department: signupData.department,
+                    cadre: signupData.cadre,
+                    focusAreas: signupData.focusAreas,
+                    createdAt: signupData.joiningDate ? new Date(signupData.joiningDate) : new Date(),
+                    updatedAt: new Date()
+                } 
+            }
+        );
+        return { success: true, message: 'Verified faculty account activated!' };
+    }
+    return null; // Not a stub, proceed with normal signup logic
+}
+
+// Ensure upload directory exists
+const uploadDir = path.join(__dirname, '../../public/uploads/profiles');
+if (!fs.existsSync(uploadDir)) {
+    fs.mkdirSync(uploadDir, { recursive: true });
+}
+
+// Multer Config
+const storage = multer.diskStorage({
+    destination: (req, file, cb) => {
+        cb(null, uploadDir);
+    },
+    filename: (req, file, cb) => {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        cb(null, 'profile-' + uniqueSuffix + path.extname(file.originalname));
+    }
+});
+
+const upload = multer({ 
+    storage,
+    limits: { fileSize: 2 * 1024 * 1024 }, // 2MB limit
+    fileFilter: (req, file, cb) => {
+        const filetypes = /jpeg|jpg|png|webp/;
+        const mimetypes = /image\/jpeg|image\/jpg|image\/png|image\/webp/;
+        const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
+        const mimetype = mimetypes.test(file.mimetype);
+        if (mimetype && extname) return cb(null, true);
+        cb(new Error('Only images (jpg, png, webp) are allowed'));
+    }
+});
 
 // POST /api/auth/signup
 router.post('/signup', async (req, res) => {
@@ -42,6 +111,15 @@ router.post('/signup', async (req, res) => {
         });
 
         if (existingUser) {
+            // If it's a faculty stub (no password), we allow "signup" to activate it
+            if (existingUser.role === 'faculty' && !existingUser.password) {
+                const activationResult = await handleFacultySignup(usersCollection, {
+                    email, password, fullName, idNumber, dob, phone, gender, address,
+                    department, cadre, focusAreas
+                });
+                if (activationResult) return res.json(activationResult);
+            }
+            // Original logic for existing user (if not a faculty stub or if stub activation failed)
             const field = existingUser.email === email.toLowerCase().trim() ? 'Email' : 'ID Number';
             return res.status(400).json({ success: false, message: `${field} is already registered` });
         }
@@ -152,6 +230,76 @@ router.get('/profile/:id', async (req, res) => {
     } catch (err) {
         console.error('Profile fetch error:', err);
         res.status(500).json({ success: false, message: 'Server error fetching profile' });
+    }
+});
+
+// GET /api/auth/faculty-prefill?email=...
+router.get('/faculty-prefill', async (req, res) => {
+    try {
+        const { email } = req.query;
+        if (!email) return res.status(400).json({ success: false, message: 'Email required' });
+
+        const usersCollection = collections.users();
+        const user = await usersCollection.findOne({ 
+            email: email.toLowerCase(), 
+            role: 'faculty',
+            password: { $exists: false } 
+        });
+
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'No pre-verified faculty found' });
+        }
+
+        // Return core details for pre-filling
+        res.json({ 
+            success: true, 
+            details: {
+                fullName: user.fullName || '',
+                idNumber: user.idNumber || '',
+                department: user.department || '',
+                focusAreas: user.focusAreas || '',
+                cadre: user.designation || user.cadre || '',
+                dob: user.dob || '',
+                phone: user.phone || '',
+                gender: user.gender || '',
+                address: user.address || ''
+            }
+        });
+    } catch (err) {
+        console.error('Prefill error:', err);
+        res.status(500).json({ success: false, message: 'Server error check' });
+    }
+});
+
+// POST /api/auth/profile/upload
+router.post('/profile/upload', upload.single('profilePic'), async (req, res) => {
+    try {
+        const { userId } = req.body;
+        if (!userId) {
+            return res.status(400).json({ success: false, message: 'User ID is required' });
+        }
+
+        if (!req.file) {
+            return res.status(400).json({ success: false, message: 'No file uploaded' });
+        }
+
+        const profilePicPath = `/uploads/profiles/${req.file.filename}`;
+        const usersCollection = collections.users();
+
+        await usersCollection.updateOne(
+            { _id: new ObjectId(userId) },
+            { $set: { profilePic: profilePicPath, updatedAt: new Date() } }
+        );
+
+        res.json({ 
+            success: true, 
+            message: 'Profile picture updated', 
+            profilePic: profilePicPath 
+        });
+
+    } catch (err) {
+        console.error('Upload error:', err);
+        res.status(500).json({ success: false, message: err.message || 'Error uploading file' });
     }
 });
 

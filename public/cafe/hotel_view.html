@@ -33,7 +33,11 @@
         <main class="hotel-content">
             <header class="top-header">
                 <div class="header-text">
-                    <span class="date">June 15, 2023</span>
+                    <span class="date"><span id="currentDate"></span>
+    <script>
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    </script>
+</span>
                     <h1>Campus<span>eats</span></h1>
                 </div>
 
