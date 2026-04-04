@@ -374,14 +374,14 @@
             </div>
             <!-- Branch-wise Distribution -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h3 class="text-lg font-semibold text-slate-800 mb-6">Branch-wise Distribution (2024)</h3>
+              <h3 id="label-branch-dist" class="text-lg font-semibold text-slate-800 mb-6">Branch-wise Distribution (2025)</h3>
               <div id="branch-chart-container" class="flex flex-col items-center">
                 <!-- Rendered dynamically -->
               </div>
             </div>
             <!-- Package Distribution -->
             <div id="package-distribution-container" class="bg-white rounded-2xl border border-slate-200 p-6 lg:col-span-2 shadow-sm">
-              <h3 id="label-package-dist" class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2024)</h3>
+              <h3 id="label-package-dist" class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2025)</h3>
               <div id="package-bars" class="space-y-4">
                 <!-- Progress bars rendered here -->
               </div>
@@ -855,8 +855,11 @@
         document.getElementById('stat-companies').innerText = summary.companiesVisited || 0;
         document.getElementById('label-companies').innerText = `Companies Visited ${summary.latestYear || ''}`;
         
+        const year = summary.latestYear || 2025;
         const pkgDistTitle = document.getElementById('label-package-dist');
-        if (pkgDistTitle) pkgDistTitle.innerText = `Package Distribution (${summary.latestYear || new Date().getFullYear()})`;
+        if (pkgDistTitle) pkgDistTitle.innerText = `Package Distribution (${year})`;
+        const branchDistTitle = document.getElementById('label-branch-dist');
+        if (branchDistTitle) branchDistTitle.innerText = `Branch-wise Distribution (${year})`;
 
         // Render Bar Chart (Yearly Offers)
         if (stats.yearlyOffers) {
