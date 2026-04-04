@@ -138,6 +138,26 @@ router.get('/drives', async (req, res) => {
     }
 });
 
+// DELETE /api/placements/drives/:id - Delete a placement drive (TPO only)
+router.delete('/drives/:id', authenticate, authorize(['tpo']), async (req, res) => {
+    try {
+        const { id } = req.params;
+        if (!ObjectId.isValid(id)) {
+            return res.status(400).json({ success: false, message: 'Invalid Drive ID' });
+        }
+        
+        const result = await collections.getDB().collection('placements').deleteOne({ _id: new ObjectId(id) });
+        if (result.deletedCount === 0) {
+            return res.status(404).json({ success: false, message: 'Drive not found' });
+        }
+        
+        res.json({ success: true, message: 'Drive deleted successfully' });
+    } catch (err) {
+        console.error('Delete drive error:', err);
+        res.status(500).json({ success: false, message: 'Error deleting drive' });
+    }
+});
+
 // GET /api/placements/alumni - Fetch manual alumni
 router.get('/alumni', async (req, res) => {
     try {
