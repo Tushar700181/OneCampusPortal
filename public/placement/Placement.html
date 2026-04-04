@@ -381,7 +381,7 @@
             </div>
             <!-- Package Distribution -->
             <div id="package-distribution-container" class="bg-white rounded-2xl border border-slate-200 p-6 lg:col-span-2 shadow-sm">
-              <h3 class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2024)</h3>
+              <h3 id="label-package-dist" class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2024)</h3>
               <div id="package-bars" class="space-y-4">
                 <!-- Progress bars rendered here -->
               </div>
@@ -854,6 +854,9 @@
         document.getElementById('stat-avg-pkg').innerText = summary.averagePackage || '₹0 LPA';
         document.getElementById('stat-companies').innerText = summary.companiesVisited || 0;
         document.getElementById('label-companies').innerText = `Companies Visited ${summary.latestYear || ''}`;
+        
+        const pkgDistTitle = document.getElementById('label-package-dist');
+        if (pkgDistTitle) pkgDistTitle.innerText = `Package Distribution (${summary.latestYear || new Date().getFullYear()})`;
 
         // Render Bar Chart (Yearly Offers)
         if (stats.yearlyOffers) {
@@ -899,9 +902,9 @@
           const container = document.getElementById('package-bars');
           container.innerHTML = stats.packageDistribution.map(item => `
             <div class="space-y-1">
-              <div class="flex justify-between text-sm">
-                <span class="text-slate-600 font-medium">${item.range}</span>
-                <span class="text-slate-800 font-bold">${item.percentage}%</span>
+              <div class="flex justify-between text-[11px] font-black uppercase tracking-wider">
+                <span class="text-slate-500">${item.label || item.range || 'N/A'}</span>
+                <span class="text-slate-800">${item.percentage}%</span>
               </div>
               <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div class="h-full bg-emerald-500 transition-all duration-1000" style="width: ${item.percentage}%"></div>

@@ -362,7 +362,7 @@ router.post('/bulk-upload-past-offers', authenticate, authorize(['tpo']), async 
             if (range) range.count++;
         });
         const packageDistribution = ranges.map(r => ({
-            range: r.label,
+            label: r.label,
             count: r.count,
             percentage: yearOffers.length > 0 ? Math.round((r.count / yearOffers.length) * 100) : 0
         }));
