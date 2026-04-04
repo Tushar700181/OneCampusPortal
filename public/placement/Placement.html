@@ -286,7 +286,7 @@
           <!-- Bar Chart -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm">
             <h3 class="text-lg font-semibold text-slate-800 mb-6">Offers Per Year</h3>
-            <div id="yearly-offers-chart" class="flex items-end justify-between gap-4 h-48">
+            <div id="yearly-offers-chart" class="flex items-end justify-between gap-4 h-56 pt-8 pb-2">
               <!-- Bars rendered here -->
             </div>
           </div>
@@ -685,6 +685,12 @@
         const drives = await res.json();
         renderDrives(drives);
         document.getElementById('drives-count-text').innerText = `${drives.length} drives currently accepting applications`;
+        
+        // Show active drives in the stats box instead of 0
+        const statLabel = document.getElementById('label-total-offers');
+        if (statLabel) statLabel.innerText = 'Active Drives';
+        const statVal = document.getElementById('stat-total-offers');
+        if (statVal) statVal.innerText = drives.length;
       } catch (err) {
         console.error('Error fetching drives:', err);
       }
@@ -842,8 +848,8 @@
         
         // Update summary cards
         const summary = stats.summary || {};
-        document.getElementById('stat-total-offers').innerText = summary.totalOffers || 0;
-        document.getElementById('label-total-offers').innerText = `Total Offers ${summary.latestYear || ''}`;
+        // document.getElementById('stat-total-offers').innerText = summary.totalOffers || 0;
+        // document.getElementById('label-total-offers').innerText = `Total Offers ${summary.latestYear || ''}`;
         document.getElementById('stat-highest-pkg').innerText = summary.highestPackage || '₹0 LPA';
         document.getElementById('stat-avg-pkg').innerText = summary.averagePackage || '₹0 LPA';
         document.getElementById('stat-companies').innerText = summary.companiesVisited || 0;
@@ -854,12 +860,13 @@
           const chartContainer = document.getElementById('yearly-offers-chart');
           const maxVal = Math.max(...stats.yearlyOffers.map(o => o.offers));
           chartContainer.innerHTML = stats.yearlyOffers.map(o => `
-            <div class="flex flex-col items-center gap-2 flex-1">
-              <div class="w-full bg-emerald-500/10 rounded-t-lg relative" style="height: ${(o.offers / maxVal) * 100}%">
-                <div class="bar w-full h-full bg-emerald-500 rounded-t-lg"></div>
-                <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-slate-600">${o.offers}</span>
+            <div class="flex flex-col items-center justify-end flex-1 h-full gap-2 relative">
+              <div class="w-full max-w-[60px] flex items-end justify-center" style="height: 100%">
+                <div class="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-lg transition-all shadow-md relative group hover:scale-105 hover:from-emerald-500 hover:to-emerald-300" style="height: ${Math.max(5, (o.offers / maxVal) * 100)}%">
+                    <span class="absolute -top-7 left-1/2 -translate-x-1/2 text-xs font-black text-slate-700">${o.offers}</span>
+                </div>
               </div>
-              <span class="text-xs text-slate-500 font-medium">${o.year}</span>
+              <span class="text-xs text-slate-500 font-bold">${o.year}</span>
             </div>
           `).join('');
         }
