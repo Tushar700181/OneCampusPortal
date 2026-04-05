@@ -898,6 +898,11 @@
                         <i class="fa-regular fa-user"></i>
                         ${user.role === 'cafe' ? 'Dashboard' : 'Profile'}
                     </a>
+                    ${(user.role.toLowerCase() === 'admin' && (user.department || '').toLowerCase() === 'academic') ? `
+                    <a href="../faculty/Admin_Grid.html" class="dropdown-link">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        Faculty Admin
+                    </a>` : ''}
                     <div class="dropdown-divider"></div>
                     <button onclick="logoutUser()" class="dropdown-link logout-link">
                         <i class="fa-solid fa-right-from-bracket"></i> Logout

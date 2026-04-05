@@ -18,22 +18,24 @@ async function handleFacultySignup(usersCollection, signupData) {
 
     if (existingStub) {
         // Update the stub with full details and password
-        const hashedPassword = await bcrypt.hash(signupData.password, 10); // Use bcrypt for hashing
+        // Porting Note: We prioritize data already in the stub (from legacy seed) if not changed
+        const hashedPassword = await bcrypt.hash(signupData.password, 10);
         await usersCollection.updateOne(
             { _id: existingStub._id },
             { 
                 $set: { 
                     password: hashedPassword,
-                    fullName: signupData.fullName,
-                    idNumber: signupData.idNumber,
-                    dob: new Date(signupData.dob), // Ensure dob is a Date object
-                    phone: signupData.phone,
-                    gender: signupData.gender,
-                    address: signupData.address,
-                    department: signupData.department,
-                    cadre: signupData.cadre,
-                    focusAreas: signupData.focusAreas,
-                    createdAt: signupData.joiningDate ? new Date(signupData.joiningDate) : new Date(),
+                    fullName: signupData.fullName || existingStub.fullName,
+                    idNumber: signupData.idNumber || existingStub.idNumber,
+                    dob: signupData.dob ? new Date(signupData.dob) : existingStub.dob,
+                    phone: signupData.phone || existingStub.phone,
+                    gender: signupData.gender || existingStub.gender,
+                    address: signupData.address || existingStub.address,
+                    department: signupData.department || existingStub.department,
+                    cadre: signupData.cadre || existingStub.cadre || existingStub.designation,
+                    focusAreas: signupData.focusAreas || existingStub.focusAreas,
+                    createdAt: signupData.joiningDate ? new Date(signupData.joiningDate) : (existingStub.createdAt || new Date()),
+                    isActivated: true,
                     updatedAt: new Date()
                 } 
             }
@@ -42,6 +44,30 @@ async function handleFacultySignup(usersCollection, signupData) {
     }
     return null; // Not a stub, proceed with normal signup logic
 }
+
+// GET /api/auth/faculty-prefill - Fetch pre-seeded details for enrollment
+router.get('/faculty-prefill', async (req, res) => {
+    try {
+        const { email } = req.query;
+        if (!email) return res.status(400).json({ success: false, message: 'Email required' });
+
+        const user = await collections.users().findOne({ 
+            email: email.toLowerCase(), 
+            role: 'faculty' 
+        });
+
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'Faculty record not found' });
+        }
+
+        // Return details for pre-filling (excluding sensitive info)
+        const { password, ...details } = user;
+        res.json({ success: true, details });
+    } catch (err) {
+        console.error('Prefill error:', err);
+        res.status(500).json({ success: false, message: 'Server error' });
+    }
+});
 
 // Ensure upload directory exists
 const uploadDir = path.join(__dirname, '../../public/uploads/profiles');
@@ -115,7 +141,7 @@ router.post('/signup', async (req, res) => {
             if (existingUser.role === 'faculty' && !existingUser.password) {
                 const activationResult = await handleFacultySignup(usersCollection, {
                     email, password, fullName, idNumber, dob, phone, gender, address,
-                    department, cadre, focusAreas
+                    department, cadre, focusAreas, joiningDate: req.body.joiningDate
                 });
                 if (activationResult) return res.json(activationResult);
             }
