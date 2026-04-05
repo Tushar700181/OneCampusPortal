@@ -118,6 +118,9 @@
         <a href="../landing/index.html" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:.85rem; font-weight:600; display:flex; align-items:center; gap:.5rem; transition:color .2s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
             <i class="fas fa-home"></i> Home
         </a>
+        <a href="/faculty/Faculty_Aval.html" style="color:rgba(255,255,255,0.7); text-decoration:none; font-size:.85rem; font-weight:600; display:flex; align-items:center; gap:.5rem; transition:color .2s;" onmouseover="this.style.color='#2dd4bf'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
+            <i class="fas fa-arrow-left"></i> Faculty Portal
+        </a>
     </div>
     <span class="badge"><i class="fas fa-shield-alt"></i> &nbsp;Academic Admin</span>
 </div>
@@ -145,30 +148,29 @@
     <div class="slot-modal">
         <h3 id="slotModalTitle">Edit Slot</h3>
         <div class="form-group">
-            <label>Subject / Label</label>
-            <input type="text" id="smLabel" placeholder="e.g. Data Structures">
+            <label>Subject</label>
+            <input type="text" id="smSubject" placeholder="e.g. Artificial Intelligence">
         </div>
         <div class="form-group">
             <label>Type</label>
             <select id="smType">
                 <option value="class">Class</option>
                 <option value="lab">Lab</option>
-                <option value="meeting">Meeting</option>
             </select>
         </div>
         <div class="form-group">
-            <label>Room <span style="font-weight:400;color:#94a3b8">(e.g. CS102, LAB-01)</span></label>
-            <input type="text" id="smRoom" placeholder="e.g. CS102" autocomplete="off">
+            <label>Location</label>
+            <input type="text" id="smLocation" placeholder="e.g. AD-101" autocomplete="off">
         </div>
         <div class="form-group">
-            <label>Substitute Faculty <span style="font-weight:400;color:#94a3b8">(Optional)</span></label>
+            <label>Time Slot</label>
+            <input type="text" id="smTime" placeholder="e.g. 09:00 - 10:00" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>Substitute Faculty <span style="font-weight:400;color:#94a3b8;">(optional)</span></label>
             <select id="smSubstitute">
                 <option value="">-- No Substitute --</option>
             </select>
-        </div>
-        <div class="form-group">
-            <label>Topics Covered / Notes</label>
-            <textarea id="smTopics" placeholder="e.g. Intro to DFS, BFS..." style="width:100%;height:60px;padding:.75rem 1rem;border:1px solid var(--border);border-radius:.7rem;font-size:.9rem;outline:none;resize:none;"></textarea>
         </div>
         <div class="modal-actions">
             <button class="btn-modal-clear" onclick="clearSlot()"><i class="fas fa-trash"></i> Clear</button>
@@ -187,7 +189,13 @@ const PERIODS = ['P1','P2','P3','P4','Afternoon'];
 
 // ── Session guard ─────────────────────────────────────────────────────────
 const _session = JSON.parse(localStorage.getItem('onecampus_user') || '{}');
-if (!_session.role || _session.role !== 'admin' || _session.department !== 'Academic') {
+function isAcademicAdmin(session) {
+    if (!session.role || session.role.toLowerCase() !== 'admin') return false;
+    const dept = (session.department || '').trim().toLowerCase();
+    // Match: academic, academics, acdamics, acadmics, academicadmin (typo-tolerant)
+    return dept.startsWith('academ') || dept === 'acdamics' || dept === 'acadmics';
+}
+if (!isAcademicAdmin(_session)) {
     // Not an academic admin → redirect to the viewer page
     window.location.href = '/faculty/Faculty_Aval.html';
 }
@@ -251,11 +259,10 @@ async function selectFaculty(id, name, liEl) {
     gridState = {};
     (data.slots || []).forEach(s => {
         gridState[`${s.day}_${s.period}`] = {
-            label: s.label || '',
+            subject: s.subject || '',
             type:  s.type  || 'class',
-            room:  s.room  || s.classroomId || '',
-            substituteId: s.substituteId || '',
-            topics: s.topics || ''
+            location: s.location || '',
+            time: s.time || ''
         };
     });
     originalState = JSON.parse(JSON.stringify(gridState));
@@ -305,12 +312,11 @@ function renderGrid() {
 
 function buildCellHTML(slot) {
     if (!slot) return `<div class="slot-inner"><span class="cell-add"><i class="fas fa-plus-circle"></i></span></div>`;
-    const subName = slot.substituteId ? (allFaculty.find(f => f._id === slot.substituteId)?.fullName || 'Sub') : null;
     return `<div class="slot-inner">
         <span class="slot-type-badge">${slot.type}</span>
-        <span class="slot-label">${slot.label || '—'}</span>
-        ${slot.room ? `<span class="slot-room">${slot.room}</span>` : ''}
-        ${subName ? `<span style="font-size:.6rem;color:#b45309;font-weight:700">Sub: ${subName}</span>` : ''}
+        <span class="slot-label">${slot.subject || '—'}</span>
+        ${slot.location ? `<span class="slot-room">${slot.location}</span>` : ''}
+        ${slot.time ? `<span style="font-size:.6rem;color:var(--slate);">${slot.time}</span>` : ''}
     </div>`;
 }
 
@@ -321,13 +327,12 @@ function openSlotModal(day, period, key) {
     activeSlotKey = key;
     document.getElementById('slotModalTitle').textContent = `${day} · ${period}`;
     const slot = gridState[key] || {};
-    document.getElementById('smLabel').value = slot.label || '';
+    document.getElementById('smSubject').value = slot.subject || '';
     document.getElementById('smType').value = slot.type || 'class';
-    document.getElementById('smRoom').value = slot.room || '';
-    document.getElementById('smSubstitute').value = slot.substituteId || '';
-    document.getElementById('smTopics').value = slot.topics || '';
+    document.getElementById('smLocation').value = slot.location || '';
+    document.getElementById('smTime').value = slot.time || '';
     document.getElementById('slotModalOverlay').classList.add('open');
-    document.getElementById('smLabel').focus();
+    document.getElementById('smSubject').focus();
 }
 
 function closeSlotModal() {
@@ -336,12 +341,11 @@ function closeSlotModal() {
 }
 
 function saveSlot() {
-    const label = document.getElementById('smLabel').value.trim();
+    const subject = document.getElementById('smSubject').value.trim();
     const type  = document.getElementById('smType').value;
-    const room  = document.getElementById('smRoom').value.trim().toUpperCase();
-    const substituteId = document.getElementById('smSubstitute').value;
-    const topics = document.getElementById('smTopics').value.trim();
-    gridState[activeSlotKey] = { label, type, room, substituteId, topics };
+    const location = document.getElementById('smLocation').value.trim().toUpperCase();
+    const time = document.getElementById('smTime').value.trim();
+    gridState[activeSlotKey] = { subject, type, location, time };
     closeSlotModal();
     renderGrid();
 }

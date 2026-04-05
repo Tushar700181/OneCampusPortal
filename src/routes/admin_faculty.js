@@ -12,24 +12,20 @@ router.use(authorize(['admin'], ['Academic']));
 // ─── GET /api/admin/timetable/:facultyId ─────────────────────────────────────
 // Full timetable for a faculty (no masking, admin sees everything)
 router.get('/timetable/:facultyId', async (req, res) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
     try {
         const { facultyId } = req.params;
         if (!ObjectId.isValid(facultyId)) {
             return res.status(400).json({ success: false, message: 'Invalid Faculty ID' });
         }
 
-        const slots = await collections.timetable_slots().find({
+        const slots = await collections.timetable().find({
             facultyId: new ObjectId(facultyId)
         }).toArray();
 
-        const enriched = slots.map(s => ({
-            ...s,
-            room: s.room || s.classroomId || '' // fallback for legacy data
-        }));
-
         const periods = await collections.period_schedule().find({}).sort({ start_time: 1 }).toArray();
 
-        res.json({ success: true, slots: enriched, periods });
+        res.json({ success: true, slots, periods });
     } catch (err) {
         console.error('Admin timetable fetch error:', err);
         res.status(500).json({ success: false, message: 'Server error' });
@@ -52,7 +48,7 @@ router.post('/timetable/update', async (req, res) => {
         // ─── Conflict Detection ─────────────────────────────────────────────
         const toCheck = [...added, ...updated];
         for (const slot of toCheck) {
-            if (!slot.room && !slot.label) continue;
+            if (!slot.location && !slot.subject) continue;
 
             const query = {
                 facultyId: { $ne: new ObjectId(facultyId) },
@@ -60,14 +56,15 @@ router.post('/timetable/update', async (req, res) => {
                 period: slot.period,
                 $or: []
             };
-            if (slot.room) query.$or.push({ room: slot.room });
-            if (slot.label) query.$or.push({ label: slot.label });
+            if (slot.location) query.$or.push({ location: slot.location });
+            // For subject/batch conflicts, check if same subject is in same room/period
+            if (slot.subject) query.$or.push({ subject: slot.subject });
 
             if (query.$or.length > 0) {
-                const conflict = await collections.timetable_slots().findOne(query);
+                const conflict = await collections.timetable().findOne(query);
                 if (conflict) {
                     const otherFaculty = await collections.users().findOne({ _id: conflict.facultyId });
-                    const reason = (conflict.room === slot.room && slot.room) ? `Room ${slot.room}` : `Batch ${slot.label}`;
+                    const reason = (conflict.location === slot.location && slot.location) ? `Location ${slot.location}` : `Subject ${slot.subject}`;
                     return res.status(400).json({
                         success: false,
                         message: `Conflict: ${reason} is already occupied by ${otherFaculty ? otherFaculty.fullName : 'another faculty'} on ${slot.day} ${slot.period}.`
@@ -79,7 +76,7 @@ router.post('/timetable/update', async (req, res) => {
         // Process removals
         for (const slot of removed) {
             ops.push(
-                collections.timetable_slots().deleteOne({
+                collections.timetable().deleteOne({
                     facultyId: new ObjectId(facultyId),
                     day: slot.day,
                     period: slot.period
@@ -93,31 +90,29 @@ router.post('/timetable/update', async (req, res) => {
                 facultyId: new ObjectId(facultyId),
                 day: slot.day,
                 period: slot.period,
-                label: slot.label || '',
+                subject: slot.subject || '',
                 type: slot.type || 'class',
-                room: slot.room || '',
-                substituteId: slot.substituteId ? new ObjectId(slot.substituteId) : null,
-                topics: slot.topics || '',
+                location: slot.location || '',
+                time: slot.time || '',
                 updatedAt: new Date()
             };
-            ops.push(collections.timetable_slots().updateOne(
+            ops.push(collections.timetable().updateOne(
                 { facultyId: new ObjectId(facultyId), day: slot.day, period: slot.period },
                 { $set: doc },
                 { upsert: true }
             ));
         }
 
-        // Process updates (same as add — upsert)
+        // Process updates
         for (const slot of updated) {
-            ops.push(collections.timetable_slots().updateOne(
+            ops.push(collections.timetable().updateOne(
                 { facultyId: new ObjectId(facultyId), day: slot.day, period: slot.period },
                 {
                     $set: {
-                        label: slot.label || '',
+                        subject: slot.subject || '',
                         type: slot.type || 'class',
-                        room: slot.room || '',
-                        substituteId: slot.substituteId ? new ObjectId(slot.substituteId) : null,
-                        topics: slot.topics || '',
+                        location: slot.location || '',
+                        time: slot.time || '',
                         updatedAt: new Date()
                     }
                 }
