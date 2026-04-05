@@ -423,52 +423,71 @@
         </main>
 
         <!-- Right Order Panel -->
-        <aside class="order-panel">
-            <div class="order-header">
-                <h2>My Order</h2>
-                <button class="close-btn"><i class="fa-solid fa-xmark"></i></button>
-            </div>
+        <aside class="order-panel" id="orderPanel">
+            <div class="order-panel-inner">
+                <div class="order-header">
+                    <h2>My Order</h2>
+                    <button class="close-btn" onclick="toggleOrderPanel()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
 
-            <div class="order-type-toggle" id="order-type-toggle">
-                <div class="toggle-slider"></div>
-                <button class="active" onclick="setOrderType('dine', event)">Dine In</button>
-                <button onclick="setOrderType('delivery', event)">Delivery</button>
-            </div>
+                <div class="order-type-toggle" id="order-type-toggle">
+                    <div class="toggle-slider"></div>
+                    <button class="active" onclick="setOrderType('dine', event)">Dine In</button>
+                    <button onclick="setOrderType('delivery', event)">Delivery</button>
+                </div>
 
-            <div class="delivery-extra">
-                <div id="delivery-extra-content">
-                    <label>Deliver to:</label>
-                    <select id="delivery-location-select">
-                        <option value="">Loading addresses...</option>
-                    </select>
+                <div class="delivery-extra">
+                    <div id="delivery-extra-content">
+                        <label>Deliver to:</label>
+                        <select id="delivery-location-select">
+                            <option value="">Loading addresses...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="order-list">
+                    <!-- Items will be injected here by updateOrderPanel() -->
+                </div>
+
+                <div class="order-summary" id="order-summary">
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Service Fee</span>
+                        <span>₹0</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="total-amount">₹0</span>
+                    </div>
+                </div>
+
+                <div class="checkout-area">
+                    <button class="checkout-btn">Review Order & Proceed</button>
                 </div>
             </div>
+        </aside>
 
-            <div class="order-list">
-                <!-- Items will be injected here by updateOrderPanel() -->
-            </div>
-
-            <div class="order-summary" id="order-summary">
-                <div class="summary-line">
-                    <span>Subtotal</span>
-                    <span id="subtotal">₹0</span>
-                </div>
-                <div class="summary-line">
-                    <span>Service Fee</span>
-                    <span>₹0</span>
-                </div>
-                <div class="summary-total">
-                    <span>Total</span>
-                    <span id="total-amount">₹0</span>
-                </div>
-            </div>
-
-            <div class="checkout-area">
-                <button class="checkout-btn">Review Order & Proceed</button>
-            </div>
+        <!-- Toggle back button (hidden when panel is open) -->
+        <button id="open-panel-btn" class="open-panel-btn" onclick="toggleOrderPanel()" title="Open Order Panel">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
     </div>
-    </aside>
-    </div>
+
+    <script>
+        function toggleOrderPanel() {
+            const panel = document.getElementById('orderPanel');
+            const btn = document.getElementById('open-panel-btn');
+            panel.classList.toggle('collapsed-panel');
+            if (panel.classList.contains('collapsed-panel')) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        }
+    </script>
 </body>
 
 </html>
