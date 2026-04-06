@@ -196,6 +196,24 @@
                         const orderType = localStorage.getItem('cafe_order_type') || 'dine';
                         const deliveryLoc = localStorage.getItem('cafe_delivery_location') || 'Campus (Hostel)';
 
+                        // Get phone: try localStorage first, then fetch from profile API
+                        let userPhone = user.phone || '';
+                        if (!userPhone) {
+                            try {
+                                const userId = user.id || user._id;
+                                const profileRes = await fetch(`/api/auth/profile/${userId}`);
+                                const profileData = await profileRes.json();
+                                if (profileData.success && profileData.user && profileData.user.phone) {
+                                    userPhone = profileData.user.phone;
+                                    // Update localStorage so next order doesn't need the extra fetch
+                                    const updatedUser = { ...user, phone: userPhone };
+                                    localStorage.setItem('onecampus_user', JSON.stringify(updatedUser));
+                                }
+                            } catch (e) {
+                                console.warn('Could not fetch phone from profile:', e);
+                            }
+                        }
+
                         const orderData = {
                             studentId: user.id || user._id,
                             studentName: user.fullName,
@@ -204,7 +222,7 @@
                             cafeName: activeCafe,
                             paymentMethod: paymentMethod,
                             orderType: orderType,
-                            phone: user.phone || '9999999999',
+                            phone: userPhone,
                             location: orderType === 'delivery' ? deliveryLoc : 'Dine-In'
                         };
 
