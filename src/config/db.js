@@ -34,7 +34,6 @@ const collections = {
     leaves: () => getDB().collection('leaves'),
     classrooms: () => getDB().collection('classrooms'),
     period_schedule: () => getDB().collection('period_schedule'),
-    timetable: () => getDB().collection('timetable_slots'), // Alias for timetable_slots
     timetable_slots: () => getDB().collection('timetable_slots'),
     personal_blocks: () => getDB().collection('personal_blocks'),
     appointments: () => getDB().collection('appointments')

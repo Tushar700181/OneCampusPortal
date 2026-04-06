@@ -153,18 +153,6 @@
             transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1);
         }
         .home-btn:hover { background: rgba(255,255,255,0.2); border-color: var(--accent-teal); transform: translateY(-1px); }
-
-        /* Status Buttons for Faculty Management */
-        .status-btn {
-            background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0;
-            padding: 0.6rem 1.25rem; border-radius: 0.8rem; font-weight: 600;
-            cursor: pointer; transition: all 0.2s; font-size: 0.85rem;
-        }
-        .status-btn:hover { background: #e2e8f0; border-color: #cbd5e1; }
-        .status-btn.active-status {
-            background: #0f172a; color: #2dd4bf; border-color: #0f172a;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-        }
     </style>
 </head>
 
@@ -181,9 +169,6 @@
             </div>
             <div style="display:flex;align-items:center;gap:1rem;">
                 <span id="roleDisplay" class="role-tag role-student">Student View</span>
-                <a id="adminViewBtn" href="/faculty/Admin_Grid.html" style="display:none; background:linear-gradient(135deg,#2dd4bf,#0891b2); color:#0f172a; border-radius:2rem; padding:.4rem 1.1rem; font-size:.78rem; font-weight:800; letter-spacing:.06em; text-decoration:none; display:none; align-items:center; gap:.5rem; box-shadow:0 4px 15px rgba(45,212,191,.4); transition:transform .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
-                    <i class="fas fa-shield-alt"></i> SYSTEM ADMIN VIEW
-                </a>
                 <div class="profile-logo"><i class="fas fa-user-circle"></i></div>
             </div>
         </div>
@@ -201,34 +186,6 @@
                 <option value="MECH">Mechanical</option>
                 <option value="DOS">Sciences</option>
             </select>
-        </div>
-    </section>
-
-    <!-- Faculty Management Section (Only for Faculty) -->
-    <section id="facultyManagement" class="container" style="display: none; margin-bottom: 2rem;">
-        <div style="background: white; border: 1px solid #e2e8f0; border-radius: 1.5rem; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05);">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
-                <div style="display:flex; align-items:center; gap:1.5rem;">
-                    <div id="mgmtAvatar" style="position:relative;">
-                        <img id="myProfilePic" src="https://ui-avatars.com/api/?name=User" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid #0f172a;">
-                        <label for="photoUpload" style="position:absolute; bottom:0; right:0; background:#2dd4bf; color:#0f172a; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; border:2px solid white;">
-                            <i class="fas fa-camera"></i>
-                            <input type="file" id="photoUpload" style="display:none;" accept="image/*" onchange="uploadFacultyPhoto(this)">
-                        </label>
-                    </div>
-                    <div>
-                        <h2 style="font-size:1.5rem; color:#0f172a;">Manage My Presence</h2>
-                        <p style="color:#64748b;">Set your current availability status for students</p>
-                    </div>
-                </div>
-                <div style="display:flex; gap:0.8rem; flex-wrap:wrap;">
-                    <button onclick="updateManualStatus('Auto')" class="status-btn" id="status-Auto">Auto (Timetable)</button>
-                    <button onclick="updateManualStatus('Available')" class="status-btn" id="status-Available">Available</button>
-                    <button onclick="updateManualStatus('Busy')" class="status-btn" id="status-Busy">Busy</button>
-                    <button onclick="updateManualStatus('In Meeting')" class="status-btn" id="status-Meeting">In Meeting</button>
-                    <button onclick="updateManualStatus('Unavailable')" class="status-btn" id="status-Unavailable">Not Available</button>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -263,106 +220,24 @@
 
     <script>
         let allFaculty = [];
-        const user = JSON.parse(localStorage.getItem('onecampus_user') || '{}');
-        const userRole = user.role || 'student';
 
-        // ── Academic Admin detection (case-insensitive, trimmed) ──
-        function isAcademicAdmin() {
-            if ((userRole || '').toLowerCase() !== 'admin') return false;
-            const dept = (user.department || '').trim().toLowerCase();
-            // Match: academic, academics, acdamics, acadmics (common typos)
-            return dept.startsWith('academ') || dept === 'acdamics' || dept === 'acadmics';
+        // ── Read role from the real session key ──
+        const _session = JSON.parse(localStorage.getItem('onecampus_user') || '{}');
+        const userRole = _session.role || 'student'; // 'student' | 'faculty' | 'admin' | 'tpo'
+
+        // Admin (Academic) → send to the admin grid immediately
+        if (userRole === 'admin' && _session.department === 'Academic') {
+            window.location.href = '/faculty/Admin_Grid.html';
         }
 
-        // If academic admin — show the SYSTEM ADMIN VIEW button in header
-        if (isAcademicAdmin()) {
-            const btn = document.getElementById('adminViewBtn');
-            if (btn) btn.style.display = 'inline-flex';
-        }
-
-        async function init() {
-            if (!user.id) {
-                window.location.href = '../login/login.html';
-                return;
-            }
-
-            const roleDisplay = document.getElementById('roleDisplay');
-            if (isAcademicAdmin()) {
-                roleDisplay.textContent = 'Academic Admin';
-                roleDisplay.className = 'role-tag';
-                roleDisplay.style.cssText = 'background:#dcfce7;color:#166534';
-            } else if (userRole === 'faculty') {
-                roleDisplay.textContent = 'Faculty View';
-                roleDisplay.className = 'role-tag role-faculty';
-
-                // Show faculty management features
-                document.getElementById('facultyManagement').style.display = 'block';
-                const cleanName = user.fullName.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s+/i, '');
-                document.getElementById('myProfilePic').src = user.profilePic || `https://ui-avatars.com/api/?name=${encodeURIComponent(cleanName)}&background=random`;
-
-                // Highlight active manual status
-                const currentManual = user.manualStatus || 'Auto';
-                const btnId = `status-${currentManual.replace('In ', '')}`;
-                const btn = document.getElementById(btnId);
-                if (btn) btn.classList.add('active-status');
-            } else {
-                roleDisplay.textContent = 'Student View';
-                roleDisplay.className = 'role-tag role-student';
-            }
-
-            loadFaculty();
-        }
-
-        // --- Faculty Portal Helper Functions ---
-        async function updateManualStatus(status) {
-            try {
-                const res = await fetch('/api/faculty/status', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ facultyId: user.id, status })
-                });
-                const data = await res.json();
-                if (data.success) {
-                    // Update UI buttons
-                    document.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active-status'));
-                    const btn = document.getElementById(`status-${status.replace('In ', '')}`);
-                    if (btn) btn.classList.add('active-status');
-                    
-                    // Update local user object
-                    user.manualStatus = status;
-                    localStorage.setItem('onecampus_user', JSON.stringify(user));
-                    
-                    showNotification(`Status updated to ${status}`);
-                    loadFaculty(); // Refresh grid
-                }
-            } catch (err) { console.error('Status update failed:', err); }
-        }
-
-        async function uploadFacultyPhoto(input) {
-            if (!input.files || !input.files[0]) return;
-            const file = input.files[0];
-            const formData = new FormData();
-            formData.append('profilePic', file);
-            formData.append('userId', user.id);
-
-            try {
-                const res = await fetch('/api/auth/profile/upload-pic', {
-                    method: 'POST',
-                    body: formData
-                });
-                const data = await res.json();
-                if (data.success) {
-                    document.getElementById('myProfilePic').src = data.profilePicUrl;
-                    user.profilePic = data.profilePicUrl;
-                    localStorage.setItem('onecampus_user', JSON.stringify(user));
-                    showNotification('Profile photo updated successfully!');
-                    loadFaculty();
-                }
-            } catch (err) { console.error('Upload failed:', err); }
-        }
-
-        function showNotification(msg) {
-            alert(msg); // Replace with a nicer toast if needed
+        // Update role badge
+        const roleDisplay = document.getElementById('roleDisplay');
+        if (userRole === 'faculty') {
+            roleDisplay.textContent = 'Faculty View';
+            roleDisplay.className = 'role-tag role-faculty';
+        } else {
+            roleDisplay.textContent = 'Student View';
+            roleDisplay.className = 'role-tag role-student';
         }
 
         async function loadFaculty() {
@@ -455,7 +330,7 @@
                             return `
                                 <div class="faculty-card" onclick="openModal('${f._id}')">
                                     <div class="card-top">
-                                        <img class="card-image" src="${f.profilePic || `https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s+/i, ''))}&background=random`}" alt="${f.fullName}">
+                                        <img class="card-image" src="https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName)}&background=random" alt="${f.fullName}">
                                         <div class="faculty-header-info">
                                             <h3>${f.fullName}</h3>
                                             <p>${f.designation || ''}</p>
@@ -465,10 +340,10 @@
                                         <li><i class="fas fa-envelope"></i> ${f.email}</li>
                                         <li><i class="fas fa-door-open"></i> Cabin: ${f.cabin || 'N/A'}</li>
                                         <li><i class="fas fa-microscope"></i> ${f.focusAreas || 'N/A'}</li>
-                                        <li style="display:flex; align-items:center; gap:0.75rem; margin-top:1rem;">
-                                            <div style="display:flex; flex-direction:column;">
-                                                <span style="font-weight:600; font-size:0.85rem;">Status</span>
-                                                ${f.availability && f.availability.substituteName ? `<div class="sub-badge" style="margin-top:.1rem;"><i class="fas fa-exchange-alt"></i> Sub: ${f.availability.substituteName}</div>` : ''}
+                                        <li style="justify-content:space-between;margin-top:1rem;">
+                                            <div style="display:flex;flex-direction:column;">
+                                                <span style="font-weight:600">Status</span>
+                                                ${f.availability.substituteName ? `<div class="sub-badge" style="margin-top:.2rem;"><i class="fas fa-exchange-alt"></i> Sub: ${f.availability.substituteName}</div>` : ''}
                                             </div>
                                             <span class="status-badge ${cls}">${label}</span>
                                         </li>
@@ -495,16 +370,15 @@
 
                 // Current status bar
                 let csClass = 'cs-available', csIcon = 'fa-check-circle', csText = 'Currently Available';
-                if (cs.status === 'In Class')   { csClass = 'cs-busy';   csIcon = 'fa-chalkboard-teacher'; csText = `In Class: ${cs.subject || ''}`; }
+                if (cs.status === 'In Class')   { csClass = 'cs-busy';   csIcon = 'fa-chalkboard-teacher'; csText = 'Currently In Class'; }
                 if (cs.status === 'In Meeting') { csClass = 'cs-meeting'; csIcon = 'fa-comments';           csText = 'Currently In Meeting'; }
-                if (cs.status === 'Not Available') { csClass = 'cs-busy'; csIcon = 'fa-calendar-alt';      csText = 'Not Available (Sunday)'; }
-                if (cs.status === 'Busy')       { csClass = 'cs-busy';   csIcon = 'fa-ban';                csText = 'Currently Busy'; }
                 if (cs.status === 'Hidden')     { csClass = 'cs-hidden'; csIcon = 'fa-eye-slash';           csText = 'Timetable Private'; }
+                if (cs.status === 'Unavailable'){ csClass = 'cs-busy';   csIcon = 'fa-ban';                csText = 'Personal Block'; }
 
-                // Location pill
+                // Location pill (faculty view with classroom info)
                 let locationHTML = '';
-                if (cs.location) {
-                    locationHTML = `<span class="location-pill"><i class="fas fa-map-marker-alt"></i> ${cs.location}</span>`;
+                if (userRole !== 'student' && cs.classroom) {
+                    locationHTML = `<span class="location-pill"><i class="fas fa-map-marker-alt"></i> ${cs.classroom.roomCode} — ${cs.classroom.block}</span>`;
                 }
 
                 // Build week grid
@@ -530,15 +404,23 @@
                                 <tr>
                                     <td style="font-weight:700;color:#0f172a">${p}</td>
                                     ${days.map(d => {
-                                        const slot = timetable.find(s => s.day === d && s.period === p);
+                                        const key = `${d}_${p}`;
+                                        const slot = ttMap[key];
                                         if (!slot) return `<td class="tt-cell-free">—</td>`;
                                         
-                                        let detail = `<span style="font-weight:600;display:block">${slot.subject}</span>`;
-                                        if (slot.time) {
-                                            detail += `<div style="font-size:.65rem;color:#0f172a;opacity:0.7;margin-top:.1rem">${slot.time}</div>`;
+                                        if (slot.type === 'meeting') {
+                                            return `<td><span class="tt-cell-meeting">${userRole !== 'student' && slot.label ? slot.label : 'Meeting'}</span></td>`;
                                         }
-                                        if (slot.location) {
-                                            detail += `<div style="font-size:.65rem;color:#b45309;font-weight:700;margin-top:.1rem">${slot.location}</div>`;
+                                        
+                                        let detail = `<span style="font-weight:600;display:block">${slot.subject}</span>`;
+                                        if (slot.substituteName) {
+                                            detail += `<div style="font-size:.65rem;color:#b45309;font-weight:700;margin-top:.1rem">Sub: ${slot.substituteName}</div>`;
+                                        }
+                                        if (slot.topics) {
+                                            detail += `<i style="font-size:.65rem;color:#64748b;display:block;margin-top:.1rem">Topic: ${slot.topics}</i>`;
+                                        }
+                                        if (slot.type === 'available') {
+                                            detail += `<button class="btn-request-slot" onclick="toggleApptForm('${f._id}', '${key}')">Request 10m</button>`;
                                         }
                                         return `<td><span class="tt-cell-busy">${detail}</span></td>`;
                                     }).join('')}
@@ -549,18 +431,11 @@
 
                 content.innerHTML = `
                     <div class="modal-faculty-header">
-                        <img class="modal-avatar" src="${f.profilePic || `https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName.replace(/^(Dr\.|Prof\.|Mr\.|Ms\.)\s+/i, ''))}&background=random`}" alt="${f.fullName}">
+                        <img class="modal-avatar" src="https://ui-avatars.com/api/?name=${encodeURIComponent(f.fullName)}&background=random" alt="${f.fullName}">
                         <div>
-                            <div style="display:flex;align-items:center;gap:1rem;">
-                                <h2>${f.fullName}</h2>
-                                ${locationHTML}
-                            </div>
+                            <h2>${f.fullName}</h2>
                             <p>${f.designation || ''} &bull; ${f.department || ''}</p>
                         </div>
-                    </div>
-                    <div class="current-status-bar ${csClass}">
-                        <i class="fas ${csIcon} cs-icon"></i>
-                        <span>${csText}</span>
                     </div>
                     ${cs.status !== 'Hidden' ? gridHTML : '<p style="color:#64748b;text-align:center;padding:2rem">This faculty has set their timetable to private.</p>'}
                     <div id="apptForm" class="appt-form">
@@ -640,7 +515,6 @@
                 btn.innerHTML = 'Confirm Request';
             }
         }
-        init();
     </script>
 </body>
 </html>

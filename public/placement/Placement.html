@@ -14,27 +14,17 @@
     rel="stylesheet">
   <style>
     :root {
-      --primary: #059669;
-      /* emerald 600 */
-      --primary-soft: #ecfdf5;
+      --primary: #16a34a;
+      /* calm green */
+      --primary-soft: #dcfce7;
       --accent: #2563eb;
       /* blue accent */
-      --bg: #E9ECEF;
-      /* Light Steel backgrounds */
-      --card-bg: #F8F9FA;
-      --text-main: #212529;
-      /* Dark Steel for text */
-      --text-muted: #6C757D;
-      --border-light: #CED4DA;
-      --primary: #343A40;
-      /* Main Button/Action Steel */
-      --primary-soft: #F8F9FA;
-      --accent: #495057;
-      --shadow-sm: 0 2px 4px 0 rgba(33, 37, 41, 0.05);
-      --shadow-md: 0 10px 15px -3px rgba(33, 37, 41, 0.1), 0 4px 6px -4px rgba(33, 37, 41, 0.1);
-      --shadow-lg: 0 20px 25px -5px rgba(33, 37, 41, 0.15), 0 8px 10px -6px rgba(33, 37, 41, 0.15);
-      --shadow-xl: 0 35px 60px -15px rgba(33, 37, 41, 0.2);
-      --shadow-pop: 0 40px 70px -15px rgba(33, 37, 41, 0.25), 0 20px 30px -10px rgba(33, 37, 41, 0.15);
+      --bg: #f8fafc;
+      /* page background */
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e5e7eb;
     }
 
     /* Global */
@@ -67,15 +57,13 @@
     .card-hover {
       background-color: var(--card-bg);
       border: 1px solid var(--border-light);
-      border-radius: 16px;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: var(--shadow-sm);
+      border-radius: 14px;
+      transition: all 0.3s ease;
     }
- 
+
     .card-hover:hover {
-      transform: translateY(-12px) scale(1.03);
-      box-shadow: var(--shadow-pop);
-      border-color: rgba(5, 150, 105, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
     }
 
     /* Status tags */
@@ -143,9 +131,9 @@
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
 </head>
 
-<body class="h-full bg-slate-100">
-  <div id="app-wrapper" class="h-full w-full overflow-auto bg-[#E9ECEF]"><!-- Header -->
-    <header class="bg-[#F8F9FA]/90 backdrop-blur-xl border-b border-[#CED4DA] sticky top-0 z-50 shadow-md">
+<body class="h-full bg-slate-50">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-16">
           <div class="flex items-center gap-3">
@@ -167,7 +155,7 @@
               Home
             </a>
             <div
-              class="w-9 h-9 bg-gradient-to-br from-[#495057] to-[#212529] rounded-full flex items-center justify-center text-[#F8F9FA] text-sm font-bold shadow-inner"
+              class="w-9 h-9 bg-gradient-to-br from-slate-600 to-slate-700 rounded-full flex items-center justify-center text-white text-sm font-medium"
               id="headerName">
               ST
             </div>
@@ -180,8 +168,8 @@
         <h1 id="page-title" class="text-3xl font-bold text-slate-800 mb-2">PLACEMENTS</h1>
         <p id="page-subtitle" class="text-slate-500"></p>
       </div><!-- Navigation Tabs -->
-      <nav class="flex flex-wrap gap-1 bg-[#F8F9FA] rounded-2xl p-1.5 shadow-lg border border-[#CED4DA] mb-8"><button
-          class="nav-item active flex-1 min-w-fit px-6 py-3 text-sm font-bold rounded-xl transition-all text-[#212529] bg-[#DEE2E6] border-[#ADB5BD]"
+      <nav class="flex flex-wrap gap-1 bg-white rounded-2xl p-1.5 shadow-sm border border-slate-200 mb-8"><button
+          class="nav-item active flex-1 min-w-fit px-6 py-3 text-sm font-medium rounded-xl transition-all text-emerald-700 bg-emerald-50 border-emerald-500"
           data-tab="drives" onclick="switchTab('drives')"> <span class="flex items-center justify-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -231,17 +219,6 @@
           <div id="drives-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- Drives rendered here -->
           </div>
-
-          <!-- Past Applied Jobs Section (Student only) -->
-          <div id="applied-jobs-section" class="hidden mt-12 border-t border-slate-200 pt-8 mb-8">
-            <div class="mb-6">
-              <h2 class="text-xl font-semibold text-slate-800">Past Applied Jobs</h2>
-              <p class="text-sm text-slate-500 mt-1">Track your application status and history</p>
-            </div>
-            <div id="applied-jobs-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              <!-- Applied jobs rendered here -->
-            </div>
-          </div>
         </section>
 
         <!-- Past Offers Section -->
@@ -286,7 +263,7 @@
           <!-- Bar Chart -->
           <div class="bg-white rounded-2xl border border-slate-200 p-6 mb-8 shadow-sm">
             <h3 class="text-lg font-semibold text-slate-800 mb-6">Offers Per Year</h3>
-            <div id="yearly-offers-chart" class="flex items-end justify-between gap-4 h-56 pt-8 pb-2">
+            <div id="yearly-offers-chart" class="flex items-end justify-between gap-4 h-48">
               <!-- Bars rendered here -->
             </div>
           </div>
@@ -374,14 +351,14 @@
             </div>
             <!-- Branch-wise Distribution -->
             <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-              <h3 id="label-branch-dist" class="text-lg font-semibold text-slate-800 mb-6">Branch-wise Distribution (2025)</h3>
+              <h3 class="text-lg font-semibold text-slate-800 mb-6">Branch-wise Distribution (2024)</h3>
               <div id="branch-chart-container" class="flex flex-col items-center">
                 <!-- Rendered dynamically -->
               </div>
             </div>
             <!-- Package Distribution -->
             <div id="package-distribution-container" class="bg-white rounded-2xl border border-slate-200 p-6 lg:col-span-2 shadow-sm">
-              <h3 id="label-package-dist" class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2025)</h3>
+              <h3 class="text-lg font-semibold text-slate-800 mb-6">Package Distribution (2024)</h3>
               <div id="package-bars" class="space-y-4">
                 <!-- Progress bars rendered here -->
               </div>
@@ -499,15 +476,15 @@
         </div>
       </div>
       
-      <!-- APPLICATION MODAL (Reverted to Stable Phase 11) -->
+      <!-- APPLICATION MODAL -->
       <div id="applyModal" class="fixed inset-0 bg-slate-900/50 hidden z-[60] flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl scale-in overflow-hidden">
-          <div class="flex items-center justify-between p-6 border-b border-slate-100 bg-slate-50">
+        <div class="bg-white rounded-2xl w-full max-w-lg shadow-2xl scale-in">
+          <div class="flex items-center justify-between p-6 border-b border-slate-100">
             <div>
               <h3 class="text-xl font-bold text-slate-800">Apply for Position</h3>
               <p id="apply-drive-info" class="text-xs text-slate-500 mt-1"></p>
             </div>
-            <button onclick="hideModal('applyModal')" class="text-slate-400 hover:text-slate-600 p-2 rounded-lg hover:bg-slate-100 transition-colors">
+            <button onclick="hideModal('applyModal')" class="text-slate-400 hover:text-slate-600 p-2 rounded-lg hover:bg-slate-50 transition-colors">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           </div>
@@ -516,62 +493,59 @@
             <input type="hidden" name="company" id="apply-company">
             <input type="hidden" name="role" id="apply-role">
             
-            <!-- Student Identity (Pre-filled) -->
+            <!-- Student Identity Section (Read-only) -->
             <div class="grid grid-cols-2 gap-4">
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-500 uppercase">Full Name</label>
-                <input type="text" id="apply-full-name" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-sm outline-none">
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Full Name</label>
+                <input type="text" id="apply-full-name" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm outline-none transition-all">
               </div>
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-500 uppercase">Roll Number</label>
-                <input type="text" id="apply-roll-no" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-emerald-600 font-bold text-sm outline-none">
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Roll Number</label>
+                <input type="text" id="apply-roll-no" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm outline-none transition-all">
               </div>
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-500 uppercase">Department</label>
-                <input type="text" id="apply-dept" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-sm outline-none">
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Department</label>
+                <input type="text" id="apply-dept" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm outline-none transition-all">
               </div>
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-500 uppercase">Gender</label>
-                <select id="apply-gender" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500/20">
-                  <option value="Male">Male</option>
-                  <option value="Female">Female</option>
-                  <option value="Others">Others</option>
-                </select>
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Gender</label>
+                <input type="text" id="apply-gender" class="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm outline-none transition-all">
               </div>
             </div>
 
-            <!-- Contact & Family -->
-            <div class="grid grid-cols-2 gap-4">
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-700 uppercase">Mobile Number <span class="text-emerald-600">*</span></label>
-                <input type="tel" id="apply-mobile" required placeholder="Your Phone" class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm">
+            <!-- Contact Section (Persistent/Editable) -->
+            <div class="grid grid-cols-2 gap-4 mt-2">
+              <div class="space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Mobile Number <span class="text-emerald-600">*</span></label>
+                <input type="tel" id="apply-mobile" required placeholder="Your Phone" class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm">
               </div>
-              <div class="space-y-1">
-                <label class="text-[11px] font-bold text-slate-700 uppercase">Parent Name <span class="text-emerald-600">*</span></label>
-                <input type="text" id="apply-parent-name" required placeholder="Parent Name" class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm">
+              <div class="col-span-2 space-y-1.5">
+                <label class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Parent Name</label>
+                <input type="text" id="apply-parent-name" placeholder="Guardian Name" class="w-full px-3 py-2 rounded-lg border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all text-sm">
               </div>
             </div>
 
-            <div class="space-y-1">
-              <label class="text-[11px] font-bold text-slate-700 uppercase">Skills & Experience <span class="text-emerald-600">*</span></label>
-              <textarea name="skills" id="apply-skills" required rows="3" placeholder="Highlight your skills..." 
-                class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 outline-none resize-none text-sm"></textarea>
+            <div class="space-y-1.5">
+              <label class="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Skills & About Me <span class="text-emerald-600">*</span></label>
+              <textarea name="skills" id="apply-skills" required rows="3" placeholder="Tell us about yourself and your skills..." 
+                class="w-full px-4 py-2 rounded-xl border border-slate-200 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 outline-none transition-all resize-none text-sm"></textarea>
             </div>
 
-            <div class="space-y-1">
-              <label class="text-sm font-semibold text-slate-700">Resume (PDF)</label>
+            <div class="space-y-1.5">
+              <label class="text-sm font-semibold text-slate-700">Resume (PDF only)</label>
               <div class="flex flex-col gap-2">
                 <input type="file" id="apply-resume-file" accept=".pdf" 
                   class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 transition-all">
                 <div id="previous-resume-container" class="hidden">
-                  <p class="text-[10px] text-slate-500">Already uploaded: <a id="previous-resume-link" href="#" target="_blank" class="text-emerald-600 underline">View PDF</a></p>
+                  <p class="text-[10px] text-slate-500">Previously uploaded: <a id="previous-resume-link" href="#" target="_blank" class="text-emerald-600 underline">View PDF</a></p>
+                  <p class="text-[10px] text-slate-400">Leave file input empty to use previous resume.</p>
                 </div>
               </div>
             </div>
 
             <div class="pt-2">
-              <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-700 transition-all shadow-lg flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <button type="submit" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 Submit Application
               </button>
             </div>
@@ -615,10 +589,6 @@
       fetchDrives();
       fetchAlumni();
       fetchStats();
-
-      if (userRole === 'student') {
-        fetchMyApplications();
-      }
     });
 
     // --- Tab Switching ---
@@ -646,53 +616,12 @@
     }
 
     // --- Fetch & Render Logic ---
-    const COMPANY_DOMAINS = {
-      'google': 'google.com',
-      'microsoft': 'microsoft.com',
-      'amazon': 'amazon.com',
-      'tcs': 'tcs.com',
-      'infosys': 'infosys.com',
-      'wipro': 'wipro.com',
-      'flipkart': 'flipkart.com',
-      'deloitte': 'deloitte.com',
-      'ibm': 'ibm.com',
-      'oracle': 'oracle.com',
-      'accenture': 'accenture.com',
-      'zomato': 'zomato.com',
-      'swiggy': 'swiggy.com',
-      'byjus': 'byjus.com'
-    };
-
-    function renderCompanyLogo(name, size = '16') {
-      const cleanName = name.trim();
-      const lowerName = cleanName.toLowerCase();
-      const domain = COMPANY_DOMAINS[lowerName] || `${lowerName.replace(/\s+/g, '')}.com`;
-      const initials = cleanName.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
-      
-      return `
-        <div class="w-${size} h-${size} bg-white rounded-2xl flex items-center justify-center overflow-hidden border border-slate-200 group-hover:border-emerald-300 transition-all shadow-md active:scale-95">
-          <img src="https://img.logo.dev/${domain}?token=pk_ST1A_0SQRtK_K1GjV4jF_w" 
-               alt="${initials}" 
-               class="w-3/4 h-3/4 object-contain transition-transform group-hover:scale-110"
-               onerror="this.src='https://logo.clearbit.com/${domain}'; this.onerror=()=> {this.src='https://www.google.com/s2/favicons?domain=${domain}&sz=128'; this.onerror=()=> {this.parentElement.innerHTML='<div class=\\'w-full h-full bg-gradient-to-br from-slate-800 to-black flex items-center justify-center text-white font-extrabold text-xl tracking-tighter\\'>${initials}</div>'}}">
-        </div>
-      `;
-    }
-
     async function fetchDrives() {
       try {
         const res = await fetch('/api/placements/drives');
         const drives = await res.json();
         renderDrives(drives);
         document.getElementById('drives-count-text').innerText = `${drives.length} drives currently accepting applications`;
-        
-        // Show active drives in the stats box instead of 0
-        const statLabel = document.getElementById('label-total-offers');
-        if (statLabel) statLabel.innerText = 'Active Drives';
-        const statVal = document.getElementById('stat-total-offers');
-        if (statVal) statVal.innerText = drives.length;
-        const statSub = statVal?.parentElement?.querySelector('.text-xs');
-        if (statSub) statSub.innerText = 'Drives Now Live';
       } catch (err) {
         console.error('Error fetching drives:', err);
       }
@@ -701,109 +630,32 @@
     function renderDrives(drives) {
       const container = document.getElementById('drives-container');
       container.innerHTML = drives.map(drive => `
-        <div class="card-hover group relative bg-[#F8F9FA] p-7 overflow-hidden border-[#DEE2E6]">
-          ${userRole === 'tpo' ? `
-          <button class="absolute bottom-6 right-6 p-2.5 bg-rose-50 text-rose-600 rounded-xl opacity-0 group-hover:opacity-100 transition-all hover:bg-rose-600 hover:text-white z-10 shadow-lg border border-rose-100"
-            title="Remove Drive" onclick="deleteDrive('${drive._id}')">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
-          </button>` : ''}
-          <div class="flex items-start justify-between mb-6">
-            ${renderCompanyLogo(drive.company, '16')}
-            <span class="px-5 py-2 bg-emerald-100/50 text-emerald-800 text-[10px] font-black uppercase tracking-[0.2em] rounded-full border border-emerald-200 shadow-sm backdrop-blur-sm">
-              Open
-            </span>
-          </div>
-          <h3 class="text-2xl font-black text-slate-900 mb-1 group-hover:text-emerald-700 transition-colors tracking-tight">${drive.company}</h3>
-          <p class="text-slate-500 text-sm font-bold mb-7 italic opacity-80 decoration-emerald-500/30 underline decoration-2 underline-offset-4">"${drive.role}"</p>
-          <div class="space-y-4 mb-7 pl-1">
-            <div class="flex items-center gap-4 text-sm">
-              <div class="w-10 h-10 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 shadow-inner border border-emerald-100/50">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              </div>
-              <span class="text-slate-800 font-black text-lg">${drive.package}</span>
+        <div class="card-hover bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+              ${drive.initial || drive.company[0]}
             </div>
-            <div class="flex items-center gap-4 text-sm">
-              <div class="w-10 h-10 rounded-2xl bg-slate-50 flex items-center justify-center text-slate-400 shadow-inner border border-slate-200/50">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-              </div>
-              <span class="text-slate-600 font-bold">Closes ${new Date(drive.deadline).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            <span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-xs font-medium rounded-full">Open</span>
+          </div>
+          <h3 class="text-lg font-semibold text-slate-800 mb-1">${drive.company}</h3>
+          <p class="text-slate-600 text-sm mb-4">${drive.role}</p>
+          <div class="space-y-2 mb-5">
+            <div class="flex items-center gap-2 text-sm">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span class="text-slate-700 font-medium">${drive.package}</span>
+            </div>
+            <div class="flex items-center gap-2 text-sm">
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <span class="text-slate-600">${new Date(drive.deadline).toLocaleDateString()}</span>
             </div>
           </div>
-          ${userRole === 'tpo' ? '' : (userRole === 'faculty' ? `
-          <div class="w-full py-4 bg-slate-100/80 text-slate-500 text-[11px] font-black uppercase tracking-[0.25em] rounded-2xl text-center border border-slate-200 backdrop-blur-sm">
-            READ ONLY VIEW
-          </div>` : `
-          <button class="w-full py-4 pt-4.5 bg-[#212529] text-[#F8F9FA] text-sm font-black uppercase tracking-widest rounded-2xl hover:bg-[#343A40] transition-all shadow-xl active:scale-[0.96]"
+          ${userRole !== 'tpo' ? `
+          <button class="w-full py-2.5 bg-slate-900 text-white text-sm font-medium rounded-xl hover:bg-slate-800 transition-colors"
             onclick="openApplyModal('${drive._id}', '${drive.company}', '${drive.role}')">
-            Submit Application
-          </button>`)}
-      </div>
-      `).join('');
-    }
-
-    async function fetchMyApplications() {
-      try {
-        const res = await fetch('/api/placements/my-applications', {
-          headers: { 'x-user-id': userSession.id || userSession._id }
-        });
-        const applications = await res.json();
-        if (applications.length > 0) {
-          document.getElementById('applied-jobs-section').classList.remove('hidden');
-          renderMyApplications(applications);
-        }
-      } catch (err) {
-        console.error('Error fetching my applications:', err);
-      }
-    }
-
-    function renderMyApplications(applications) {
-      const container = document.getElementById('applied-jobs-container');
-      container.innerHTML = applications.map(app => `
-        <div class="card-hover bg-[#F8F9FA] p-7 shadow-lg border border-[#DEE2E6] flex flex-col justify-between group">
-          <div>
-            <div class="flex items-start justify-between mb-6">
-              ${renderCompanyLogo(app.company, '14')}
-              <span class="px-4 py-1.5 ${getAppStatusClass(app.status)} text-[10px] font-black uppercase tracking-widest rounded-full border shadow-md transition-all group-hover:shadow-lg">
-                ${app.status || 'Applied'}
-              </span>
-            </div>
-            <h3 class="font-black text-slate-950 text-xl mb-1 group-hover:text-blue-700 transition-colors tracking-tight">${app.company}</h3>
-            <p class="text-slate-500 text-sm font-bold mb-7 italic">"${app.role}"</p>
-          </div>
-          <div class="flex items-center gap-2.5 text-[11px] text-slate-400 font-black tracking-widest uppercase py-3 border-t border-slate-100">
-            <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            SUBMITTED ${new Date(app.appliedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-          </div>
+            Apply Now
+          </button>` : ''}
         </div>
       `).join('');
-    }
-
-    function getAppStatusClass(status) {
-      const s = (status || '').toLowerCase();
-      if (s === 'applied') return 'bg-blue-50 text-blue-700 border-blue-100';
-      if (s === 'offered' || s === 'placed') return 'bg-emerald-50 text-emerald-700 border-emerald-100';
-      if (s === 'rejected' || s === 'closed') return 'bg-rose-50 text-rose-700 border-rose-100';
-      return 'bg-slate-50 text-slate-700 border-slate-100';
-    }
-
-    async function deleteDrive(driveId) {
-      if (!confirm('Are you sure you want to remove this placement drive? This action cannot be undone.')) return;
-      try {
-        const res = await fetch(`/api/placements/drives/${driveId}`, {
-          method: 'DELETE',
-          headers: { 'x-user-id': userSession.id || userSession._id }
-        });
-        const data = await res.json();
-        if (data.success) {
-          alert('Drive removed successfully');
-          fetchDrives();
-        } else {
-          alert('Error: ' + data.message);
-        }
-      } catch (err) {
-        console.error('Delete drive error:', err);
-        alert('Failed to remove drive');
-      }
     }
 
     async function fetchAlumni() {
@@ -850,33 +702,24 @@
         
         // Update summary cards
         const summary = stats.summary || {};
+        document.getElementById('stat-total-offers').innerText = summary.totalOffers || 0;
+        document.getElementById('label-total-offers').innerText = `Total Offers ${summary.latestYear || ''}`;
         document.getElementById('stat-highest-pkg').innerText = summary.highestPackage || '₹0 LPA';
         document.getElementById('stat-avg-pkg').innerText = summary.averagePackage || '₹0 LPA';
         document.getElementById('stat-companies').innerText = summary.companiesVisited || 0;
         document.getElementById('label-companies').innerText = `Companies Visited ${summary.latestYear || ''}`;
-        
-        const year = summary.latestYear || 2025;
-        const pkgDistTitle = document.getElementById('label-package-dist');
-        if (pkgDistTitle) pkgDistTitle.innerText = `Package Distribution (${year})`;
-        const branchDistTitle = document.getElementById('label-branch-dist');
-        if (branchDistTitle) branchDistTitle.innerText = `Branch-wise Distribution (${year})`;
 
         // Render Bar Chart (Yearly Offers)
         if (stats.yearlyOffers) {
           const chartContainer = document.getElementById('yearly-offers-chart');
           const maxVal = Math.max(...stats.yearlyOffers.map(o => o.offers));
           chartContainer.innerHTML = stats.yearlyOffers.map(o => `
-            <div class="flex flex-col items-center justify-end flex-1 h-full gap-2 relative">
-              <div class="w-full max-w-[60px] flex items-end justify-center" style="height: 100%">
-                <div class="w-full bg-gradient-to-t from-emerald-600 to-emerald-400 rounded-t-lg transition-all duration-500 shadow-md relative group hover:from-emerald-500 hover:to-emerald-300 transform origin-bottom hover:scale-x-105" 
-                     style="height: ${Math.max(5, (o.offers / maxVal) * 100)}%">
-                    <div class="absolute -top-7 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] font-bold px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-sm z-20">
-                      ${o.offers} Offers
-                    </div>
-                    <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] font-black text-slate-600 group-hover:opacity-0 transition-opacity">${o.offers}</span>
-                </div>
+            <div class="flex flex-col items-center gap-2 flex-1">
+              <div class="w-full bg-emerald-500/10 rounded-t-lg relative" style="height: ${(o.offers / maxVal) * 100}%">
+                <div class="bar w-full h-full bg-emerald-500 rounded-t-lg"></div>
+                <span class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-bold text-slate-600">${o.offers}</span>
               </div>
-              <span class="text-[10px] text-slate-500 font-bold uppercase tracking-tighter">${o.year}</span>
+              <span class="text-xs text-slate-500 font-medium">${o.year}</span>
             </div>
           `).join('');
         }
@@ -905,9 +748,9 @@
           const container = document.getElementById('package-bars');
           container.innerHTML = stats.packageDistribution.map(item => `
             <div class="space-y-1">
-              <div class="flex justify-between text-[11px] font-black uppercase tracking-wider">
-                <span class="text-slate-500">${item.label || item.range || 'N/A'}</span>
-                <span class="text-slate-800">${item.percentage}%</span>
+              <div class="flex justify-between text-sm">
+                <span class="text-slate-600 font-medium">${item.range}</span>
+                <span class="text-slate-800 font-bold">${item.percentage}%</span>
               </div>
               <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div class="h-full bg-emerald-500 transition-all duration-1000" style="width: ${item.percentage}%"></div>
@@ -977,22 +820,28 @@
       document.getElementById('apply-role').value = role;
       document.getElementById('apply-drive-info').innerText = `${company} • ${role}`;
       
-      // 1. Fetch Authoritative Profile (Sync with Leave Form - Phase 12)
-      try {
-        const profileRes = await fetch(`/api/auth/profile/${userSession.id || userSession._id}`, {
-            headers: { 'x-user-id': userSession.id || userSession._id }
-        });
-        const profileData = await profileRes.json();
-        if (profileData.success) {
-            const u = profileData.user;
-            document.getElementById('apply-full-name').value = u.fullName || '';
-            document.getElementById('apply-roll-no').value = u.idNumber || '';
-            document.getElementById('apply-dept').value = u.department || u.branch || '';
-            document.getElementById('apply-gender').value = u.gender || 'Male';
+      // 1. Pre-fill basic identity from session (and toggle editable state)
+      const identityFields = [
+        { id: 'apply-full-name', value: userSession.fullName },
+        { id: 'apply-roll-no', value: userSession.idNumber },
+        { id: 'apply-dept', value: userSession.department || userSession.branch },
+        { id: 'apply-gender', value: userSession.gender }
+      ];
+
+      identityFields.forEach(field => {
+        const el = document.getElementById(field.id);
+        el.value = field.value || '';
+        if (field.value) {
+            el.readOnly = true;
+            el.classList.add('bg-slate-100', 'cursor-not-allowed', 'text-slate-500');
+            el.classList.remove('focus:ring-2', 'focus:ring-emerald-500/20', 'focus:border-emerald-500');
+        } else {
+            el.readOnly = false;
+            el.placeholder = 'Please fill...';
+            el.classList.remove('bg-slate-100', 'cursor-not-allowed', 'text-slate-500');
+            el.classList.add('focus:ring-2', 'focus:ring-emerald-500/20', 'focus:border-emerald-500', 'bg-white');
         }
-      } catch (err) {
-        console.error('Profile sync error:', err);
-      }
+      });
 
       // 2. Fetch latest persistent profile info (skills, resume, contact)
       try {
@@ -1076,7 +925,6 @@
             }
           }
           localStorage.setItem('onecampus_user', JSON.stringify(userSession));
-          fetchMyApplications();
           
         } else {
           const err = await res.json();

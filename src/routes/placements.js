@@ -111,63 +111,14 @@ router.post('/apply', authenticate, upload.single('resume'), async (req, res) =>
     }
 });
 
-// GET /api/placements/my-applications - Fetch applications for the authenticated student
-router.get('/my-applications', authenticate, async (req, res) => {
-    try {
-        const userId = req.user._id;
-        const applications = await collections.getDB()
-            .collection('applications')
-            .find({ userId: new ObjectId(userId) })
-            .sort({ appliedAt: -1 })
-            .toArray();
-        res.json(applications);
-    } catch (err) {
-        console.error('Fetch my-applications error:', err);
-        res.status(500).json({ success: false, message: 'Error fetching applications' });
-    }
-});
-
 // GET /api/placements/drives - Fetch all drives
 router.get('/drives', async (req, res) => {
     try {
-        const db = collections.getDB();
-        
-        // 1. Get today's date in YYYY-MM-DD format based on server time
-        const today = new Date();
-        const todayStr = today.toISOString().split('T')[0];
-        
-        // 2. Automatically delete expired drives
-        await db.collection('placements').deleteMany({
-            deadline: { $exists: true, $lt: todayStr }
-        });
-
-        // 3. Fetch only active drives (they must have a deadline field)
-        const drives = await db.collection('placements').find({ deadline: { $exists: true } }).toArray();
-        
+        const drives = await collections.getDB().collection('placements').find({}).toArray();
         res.json(drives);
     } catch (err) {
         console.error('Fetch drives error:', err);
         res.status(500).json({ success: false, message: 'Error fetching drives' });
-    }
-});
-
-// DELETE /api/placements/drives/:id - Delete a placement drive (TPO only)
-router.delete('/drives/:id', authenticate, authorize(['tpo']), async (req, res) => {
-    try {
-        const { id } = req.params;
-        if (!ObjectId.isValid(id)) {
-            return res.status(400).json({ success: false, message: 'Invalid Drive ID' });
-        }
-        
-        const result = await collections.getDB().collection('placements').deleteOne({ _id: new ObjectId(id) });
-        if (result.deletedCount === 0) {
-            return res.status(404).json({ success: false, message: 'Drive not found' });
-        }
-        
-        res.json({ success: true, message: 'Drive deleted successfully' });
-    } catch (err) {
-        console.error('Delete drive error:', err);
-        res.status(500).json({ success: false, message: 'Error deleting drive' });
     }
 });
 
@@ -210,14 +161,8 @@ router.post('/drive', authenticate, authorize(['tpo']), async (req, res) => {
     try {
         const drive = req.body;
         // Basic validation
-        if (!drive.company || !drive.role || !drive.package || !drive.deadline) {
+        if (!drive.company || !drive.role || !drive.package) {
             return res.status(400).json({ success: false, message: 'Missing required fields' });
-        }
-
-        // Date validation
-        const todayStr = new Date().toISOString().split('T')[0];
-        if (drive.deadline < todayStr) {
-            return res.status(400).json({ success: false, message: 'Invalid Date: Deadline must be today or a future date.' });
         }
         
         await collections.getDB().collection('placements').insertOne({
@@ -362,7 +307,7 @@ router.post('/bulk-upload-past-offers', authenticate, authorize(['tpo']), async 
             if (range) range.count++;
         });
         const packageDistribution = ranges.map(r => ({
-            label: r.label,
+            range: r.label,
             count: r.count,
             percentage: yearOffers.length > 0 ? Math.round((r.count / yearOffers.length) * 100) : 0
         }));

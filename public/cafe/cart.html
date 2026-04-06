@@ -34,11 +34,7 @@
         <main class="menu-content">
             <header class="top-header">
                 <div class="header-text">
-                    <span class="date"><span id="currentDate"></span>
-    <script>
-        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-    </script>
-</span>
+                    <span class="date">June 15, 2023</span>
                     <h1>Campus<span>eats</span></h1>
                 </div>
 
@@ -196,24 +192,6 @@
                         const orderType = localStorage.getItem('cafe_order_type') || 'dine';
                         const deliveryLoc = localStorage.getItem('cafe_delivery_location') || 'Campus (Hostel)';
 
-                        // Get phone: try localStorage first, then fetch from profile API
-                        let userPhone = user.phone || '';
-                        if (!userPhone) {
-                            try {
-                                const userId = user.id || user._id;
-                                const profileRes = await fetch(`/api/auth/profile/${userId}`);
-                                const profileData = await profileRes.json();
-                                if (profileData.success && profileData.user && profileData.user.phone) {
-                                    userPhone = profileData.user.phone;
-                                    // Update localStorage so next order doesn't need the extra fetch
-                                    const updatedUser = { ...user, phone: userPhone };
-                                    localStorage.setItem('onecampus_user', JSON.stringify(updatedUser));
-                                }
-                            } catch (e) {
-                                console.warn('Could not fetch phone from profile:', e);
-                            }
-                        }
-
                         const orderData = {
                             studentId: user.id || user._id,
                             studentName: user.fullName,
@@ -222,7 +200,7 @@
                             cafeName: activeCafe,
                             paymentMethod: paymentMethod,
                             orderType: orderType,
-                            phone: userPhone,
+                            phone: user.phone || '9999999999',
                             location: orderType === 'delivery' ? deliveryLoc : 'Dine-In'
                         };
 

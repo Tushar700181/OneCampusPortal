@@ -47,9 +47,6 @@
             <div class="input-group">
                 <i class="fa-solid fa-envelope"></i>
                 <input type="email" id="email" placeholder="Email Address" required>
-                <div id="prefill-status" style="position: absolute; right: 10px; top: 12px; font-size: 0.8rem; display: none;">
-                    <i class="fa-solid fa-circle-check text-green-500"></i> <span style="color: #22c55e;">Verified</span>
-                </div>
             </div>
 
             <div class="input-group">
@@ -245,58 +242,7 @@
             adminFields.style.display = role === 'admin' ? 'block' : 'none';
             tpoFields.style.display = role === 'tpo' ? 'block' : 'none';
             verificationGroup.style.display = (role === 'faculty' || role === 'admin' || role === 'tpo') ? 'block' : 'none';
-
-            // Repurpose Date field for Faculty
-            const dobInput = document.getElementById('dob');
-            if (role === 'faculty') {
-                dobInput.placeholder = "Date of Joining";
-                dobInput.value = new Date().toISOString().split('T')[0];
-            } else {
-                dobInput.placeholder = "Date of Birth";
-                // Only clear if it was set to today's date (to avoid clearing actual DOBs)
-                if (dobInput.value === new Date().toISOString().split('T')[0]) {
-                    dobInput.value = '';
-                }
-            }
         }
-
-        // Faculty Pre-fill Logic
-        let prefillTimeout;
-        document.getElementById('email').addEventListener('input', (e) => {
-            const email = e.target.value.trim();
-            const role = document.querySelector('input[name="role"]:checked').value;
-            const statusEl = document.getElementById('prefill-status');
-            
-            clearTimeout(prefillTimeout);
-            statusEl.style.display = 'none';
-
-            if (role === 'faculty' && email.includes('@') && email.length > 5) {
-                prefillTimeout = setTimeout(async () => {
-                    try {
-                        const response = await fetch(`/api/auth/faculty-prefill?email=${encodeURIComponent(email)}`);
-                        const data = await response.json();
-                        
-                        if (data.success && data.details) {
-                            const d = data.details;
-                            if (d.fullName) document.getElementById('fullName').value = d.fullName;
-                            if (d.idNumber) document.getElementById('idNumber').value = d.idNumber;
-                            if (d.dob) document.getElementById('dob').value = d.dob.split('T')[0];
-                            if (d.phone) document.getElementById('phone').value = d.phone;
-                            if (d.department) document.getElementById('facultyDepartment').value = d.department;
-                            if (d.focusAreas) document.getElementById('focusAreas').value = d.focusAreas;
-                            if (d.cadre) document.getElementById('cadre').value = d.cadre;
-                            if (d.gender) document.getElementById('gender').value = d.gender.toLowerCase();
-                            if (d.address) document.getElementById('address').value = d.address;
-                            
-                            statusEl.style.display = 'block';
-                            statusEl.title = "Pre-verified faculty profile found!";
-                        }
-                    } catch (err) {
-                        console.error('Prefill fetch failed', err);
-                    }
-                }, 500);
-            }
-        });
 
         document.getElementById('signupForm').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -351,7 +297,6 @@
                 body.cadre = document.getElementById('cadre').value.trim();
                 body.department = document.getElementById('facultyDepartment').value.trim();
                 body.focusAreas = document.getElementById('focusAreas').value.trim();
-                body.joiningDate = document.getElementById('dob').value; // Use dob field for joiningDate
                 body.signUpKey = document.getElementById('signUpKey').value;
             } else if (role === 'admin') {
                 const adminDept = document.querySelector('input[name="adminDept"]:checked');
@@ -392,7 +337,6 @@
                 signupBtn.disabled = false;
             }
         });
-        // Removed default joining date setting as dob is now dynamically handled by toggleRole
     </script>
 
 </body>

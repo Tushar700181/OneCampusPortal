@@ -46,15 +46,10 @@ async function renderDashboard() {
     document.getElementById('progress-count').textContent = stats.pending + stats.inProgress;
     document.getElementById('resolved-count').textContent = stats.resolved;
 
-    // Update Notification Count
+    // Update Notification Count (e.g. showing number of resolved tickets as "notifications")
     const notifCount = document.getElementById('nav-notification-count');
     if (notifCount) {
-        if (stats.resolved > 0) {
-            notifCount.textContent = stats.resolved;
-            notifCount.style.display = 'block';
-        } else {
-            notifCount.style.display = 'none';
-        }
+        notifCount.textContent = `(${stats.resolved})`;
     }
 
     // Filter Logic

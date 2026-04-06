@@ -3,7 +3,8 @@
 
 for (i = 0; i < 9; i++) {
     var cseandece3 = document.getElementsByClassName('arnav_search')[`${i}`]
-    cseandece3.addEventListener('click', () => {
+    cseandece3.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/cseandece/cseandece3/cseandece3.html";
@@ -19,7 +20,8 @@ for (i = 0; i < 9; i++) {
 }
 for (i = 9; i < 18; i++) {
     var academic1 = document.getElementsByClassName('arnav_search')[`${i}`]
-    academic1.addEventListener('click', () => {
+    academic1.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/new-academic/new-academic1/new-academic1.html";
@@ -35,7 +37,8 @@ for (i = 9; i < 18; i++) {
 }
 for (i = 18; i < 25; i++) {
     var cseandece2 = document.getElementsByClassName('arnav_search')[`${i}`]
-    cseandece2.addEventListener('click', () => {
+    cseandece2.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/cseandece/cseandece2/cseandece2.html";
@@ -51,7 +54,8 @@ for (i = 18; i < 25; i++) {
 }
 for (i = 25; i < 33; i++) {
     var playground1 = document.getElementsByClassName('arnav_search')[`${i}`]
-    playground1.addEventListener('click', () => {
+    playground1.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/playground/playground.html";
@@ -67,7 +71,8 @@ for (i = 25; i < 33; i++) {
 }
 for (i = 33; i < 44; i++) {
     var academic0 = document.getElementsByClassName('arnav_search')[`${i}`]
-    academic0.addEventListener('click', () => {
+    academic0.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/new-academic/new-academic0/new-academic0.html";
@@ -84,7 +89,8 @@ for (i = 33; i < 44; i++) {
 
 for (i = 44; i < 49; i++) {
     var mech1 = document.getElementsByClassName('arnav_search')[`${i}`]
-    mech1.addEventListener('click', () => {
+    mech1.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/mech/mech1/mech1.html";
@@ -101,7 +107,8 @@ for (i = 44; i < 49; i++) {
 
 for (i = 49; i < 51; i++) {
     var mech0 = document.getElementsByClassName('arnav_search')[`${i}`]
-    mech0.addEventListener('click', () => {
+    mech0.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/mech/mech0/mech0.html";
@@ -118,7 +125,8 @@ for (i = 49; i < 51; i++) {
 
 for (i = 51; i < 62; i++) {
     var cseandece0 = document.getElementsByClassName('arnav_search')[`${i}`]
-    cseandece0.addEventListener('click', () => {
+    cseandece0.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/cseandece/cseandece0/cseandece0.html";
@@ -134,7 +142,8 @@ for (i = 51; i < 62; i++) {
 }
 for (i=62;i<72;i++){
     var oldacademic0 = document.getElementsByClassName('arnav_search')[i]
-    oldacademic0.addEventListener('click', () => {
+    oldacademic0.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/old-academic/old-academic0/old-academic0.html";
@@ -150,7 +159,8 @@ for (i=62;i<72;i++){
 }
     for (i=72;i<79;i++){
         var oldacademic1 = document.getElementsByClassName('arnav_search')[`${i}`]
-        oldacademic1.addEventListener('click', () => {
+        oldacademic1.addEventListener('click', (e) => {
+        e.preventDefault();
             console.log("Clicked")
             let map = document.getElementsByClassName('map')[0];
             map.src = "maps/old-academic/old-academic1/old-academic1.html";
@@ -167,7 +177,8 @@ for (i=62;i<72;i++){
 }
 for(i=79;i<83;i++){
     var cseandece1 = document.getElementsByClassName('arnav_search')[`${i}`]
-    cseandece1.addEventListener('click', () => {
+    cseandece1.addEventListener('click', (e) => {
+        e.preventDefault();
         console.log("Clicked")
         let map = document.getElementsByClassName('map')[0];
         map.src = "maps/cseandece/cseandece1/cseandece1.html";
@@ -183,7 +194,8 @@ for(i=79;i<83;i++){
 }
 for(i=83;i<84;i++){
 let mvhr = document.getElementsByClassName('arnav_search')[i];
-mvhr.addEventListener('click', ()=>{
+mvhr.addEventListener('click', (e)=>{
+    e.preventDefault();
     console.log("Clicked")
     let map = document.getElementsByClassName('map')[0];
     map.src = "maps/mvhr/mvhr.html";
@@ -193,7 +205,8 @@ mvhr.addEventListener('click', ()=>{
 
 for(i=84;i<85;i++){
 let srkh = document.getElementsByClassName('arnav_search')[i];
-srkh.addEventListener('click', ()=>{
+srkh.addEventListener('click', (e)=>{
+    e.preventDefault();
     console.log("Clicked")
     let map = document.getElementsByClassName('map')[0];
     map.src = "maps/srkh/srkh.html";
@@ -203,7 +216,8 @@ document.getElementById("myDropdown").classList.toggle("show");
 
 for(i=85;i<86;i++){
 let kalpana = document.getElementsByClassName('arnav_search')[i];
-kalpana.addEventListener('click', ()=>{
+kalpana.addEventListener('click', (e)=>{
+    e.preventDefault();
     console.log("Clicked")
     let map = document.getElementsByClassName('map')[0];
     map.src = "maps/kchor/kchor.html";
