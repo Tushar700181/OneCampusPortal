@@ -86,6 +86,26 @@ const COMPANIES: [string, number, number][] = [
   ['Oracle', 14, 22], ['Deloitte', 8, 12], ['TCS Digital', 7, 9], ['Infosys', 4, 7], ['Zoho', 8, 14], ['Qualcomm', 16, 28], ['Texas Instruments', 15, 24], ['Bosch', 7, 12],
 ];
 
+/**
+ * Makes sure every demo login works, without touching anything else in the database.
+ * Used at startup in DEMO_MODE when the database already has data (so a full seed would wipe it).
+ * Returns the emails it had to create.
+ */
+export async function ensureDemoAccounts() {
+  const now = new Date();
+  const password = await hashPassword(DEMO_PASSWORD);
+  const created: string[] = [];
+  for (const a of DEMO_ACCOUNTS) {
+    const res = await collections.users().updateOne(
+      { email: a.email },
+      { $setOnInsert: { ...a, password, favorites: [], savedLocations: [], status: 'active', createdAt: now, updatedAt: now } as never },
+      { upsert: true },
+    );
+    if (res.upsertedCount) created.push(a.email);
+  }
+  return created;
+}
+
 export async function seed() {
   const db = getDB();
   const now = new Date();

@@ -7,10 +7,17 @@ import { initRealtime } from './realtime.js';
 
 async function main() {
   await connectDB();
-  if (env.DEMO_MODE && (await collections.users().countDocuments()) === 0) {
-    const { seed } = await import('./scripts/seed.js');
-    await seed();
-    logger.info('Empty database: seeded the demo campus');
+  if (env.DEMO_MODE) {
+    const { seed, ensureDemoAccounts } = await import('./scripts/seed.js');
+    if ((await collections.users().countDocuments()) === 0) {
+      await seed();
+      logger.info('Empty database: seeded the demo campus');
+    } else {
+      const created = await ensureDemoAccounts();
+      if (created.length) logger.info({ created }, 'Added missing demo accounts');
+    }
+  } else {
+    logger.info('DEMO_MODE is off: demo accounts are not created');
   }
   const server = createServer(createApp());
   initRealtime(server);
