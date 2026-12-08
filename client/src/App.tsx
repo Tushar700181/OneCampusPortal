@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router';
 import { Toaster } from 'sonner';
@@ -31,7 +31,13 @@ const Profile = lazy(() => import('@/pages/profile/Profile'));
 const SemesterTools = lazy(() => import('@/pages/admin/SemesterTools'));
 const CampusMap = lazy(() => import('@/pages/CampusMap'));
 
-const queryClient = new QueryClient({
+const queryClient: QueryClient = new QueryClient({
+  // A 401 on any request means the session is gone (expired or logged out elsewhere): show the user as signed out.
+  queryCache: new QueryCache({
+    onError: (err, query) => {
+      if (err instanceof ApiError && err.status === 401 && query.queryKey[0] !== 'me') queryClient.setQueryData(['me'], null);
+    },
+  }),
   defaultOptions: {
     queries: {
       staleTime: 30_000,

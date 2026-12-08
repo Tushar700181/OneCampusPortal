@@ -31,21 +31,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const setUser = useCallback((user: User) => qc.setQueryData(['me'], user), [qc]);
 
-  const login = useCallback(
-    async (email: string, password: string) => {
-      const { user } = await api.post<{ user: User }>('/auth/login', { email, password });
-      qc.clear();
+  // Swap the signed-in user and drop everything cached for the previous one.
+  // (queryClient.clear() would also detach the live ['me'] observer, leaving the old user on screen.)
+  const switchUser = useCallback(
+    (user: User | null) => {
       qc.setQueryData(['me'], user);
-      return user;
+      qc.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
     },
     [qc],
   );
 
+  const login = useCallback(
+    async (email: string, password: string) => {
+      const { user } = await api.post<{ user: User }>('/auth/login', { email, password });
+      switchUser(user);
+      return user;
+    },
+    [switchUser],
+  );
+
   const logout = useCallback(async () => {
-    await api.post('/auth/logout');
-    qc.clear();
-    qc.setQueryData(['me'], null);
-  }, [qc]);
+    await api.post('/auth/logout').catch(() => undefined);
+    switchUser(null);
+  }, [switchUser]);
 
   const value = useMemo(() => ({ user: data ?? null, loading: isLoading, login, logout, setUser }), [data, isLoading, login, logout, setUser]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
