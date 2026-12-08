@@ -173,6 +173,23 @@ describe.runIf(enabled)('OneCampus API', () => {
       expect(returned.body.leave.status).toBe('Returned');
     });
 
+    it('stores a mess rebate with its day count', async () => {
+      const student = await login('student@onecampus.demo');
+      const from = new Date(Date.now() + 40 * 86400000);
+      const to = new Date(from.getTime() + 3 * 86400000);
+      const res = await student.post('/api/leaves').send({
+        leaveType: 'Festival/Holiday', fromDate: from.toISOString(), toDate: to.toISOString(), destination: 'Vizag', parentContact: '9876543210',
+        messRebate: { reason: 'Going home for the festival', from: from.toISOString(), to: to.toISOString() },
+      });
+      expect(res.status).toBe(201);
+      expect(res.body.leave.messRebate.days).toBe(4);
+      const bad = await student.post('/api/leaves').send({
+        leaveType: 'Home', fromDate: new Date(Date.now() + 60 * 86400000).toISOString(), toDate: new Date(Date.now() + 61 * 86400000).toISOString(), destination: 'Pune', parentContact: '9876543210',
+        messRebate: { reason: 'Festival', from: to.toISOString(), to: from.toISOString() },
+      });
+      expect(bad.status).toBe(400);
+    });
+
     it('rejects a leave that ends before it starts', async () => {
       const student = await login('student@onecampus.demo');
       const res = await student.post('/api/leaves').send({ leaveType: 'Home', reason: 'Trip home', fromDate: '2030-01-10', toDate: '2030-01-05', destination: 'Pune', parentContact: '9876543210' });

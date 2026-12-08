@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { collections } from '../db.js';
 import { badRequest, forbidden, notFound } from '../lib/errors.js';
 import { idParam, objectIdString, oid } from '../lib/ids.js';
+import { imageUpload, saveToGridFS } from '../lib/upload.js';
 import { me, requireAuth, requireRole } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
 import { emitTo } from '../realtime.js';
@@ -63,6 +64,13 @@ async function ownItem(req: Request) {
   if (item.cafeName !== me(req).cafeName) throw forbidden('This item belongs to another cafe');
   return item;
 }
+
+/** Photo upload for a menu item (v1's "Click to upload image"); returns a URL to store on the item. */
+cafeRouter.post('/items/photo', ...vendorOnly, imageUpload.single('photo'), async (req, res) => {
+  if (!req.file) throw badRequest('Choose an image to upload');
+  const id = await saveToGridFS(req.file, me(req)._id, 'menu');
+  res.status(201).json({ success: true, url: `/api/files/${id.toHexString()}` });
+});
 
 cafeRouter.post('/items', ...vendorOnly, validate(itemSchema), async (req, res) => {
   const cafeName = me(req).cafeName;

@@ -45,6 +45,9 @@ const signupSchema = z
     cadre: optStr,
     focusAreas: optStr,
     cafeName: optStr,
+    address: z.string().trim().max(300).optional().transform((v) => (v ? v : undefined)),
+    position: optStr,
+    designation: optStr,
   })
   .superRefine((v, ctx) => {
     if (v.role === 'student' && !v.idNumber) ctx.addIssue({ code: 'custom', path: ['idNumber'], message: 'Roll number is required' });
