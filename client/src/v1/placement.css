@@ -1,0 +1,19 @@
+/* v1 Placement.html styles (the page itself was Tailwind; these were its custom rules) */
+:where(.v1-placement) {
+  --primary: #343a40; --primary-soft: #f8f9fa; --bg: #e9ecef; --card-bg: #f8f9fa; --text-main: #212529; --text-muted: #6c757d; --border-light: #ced4da;
+  --shadow-sm: 0 2px 4px 0 rgba(33, 37, 41, 0.05);
+  --shadow-pop: 0 40px 70px -15px rgba(33, 37, 41, 0.25), 0 20px 30px -10px rgba(33, 37, 41, 0.15);
+  min-height: 100vh; background: var(--bg); color: var(--text-main);
+}
+:where(.v1-placement), :where(.v1-placement) * { font-family: 'DM Sans', sans-serif; }
+:where(.v1-placement) .card-hover {
+  background-color: var(--card-bg); border: 1px solid var(--border-light); border-radius: 16px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: var(--shadow-sm);
+}
+:where(.v1-placement) .card-hover:hover { transform: translateY(-12px) scale(1.03); box-shadow: var(--shadow-pop); border-color: rgba(5, 150, 105, 0.4); }
+:where(.v1-placement) .fade-in { animation: v1-placement-fade 0.45s ease-out; }
+@keyframes v1-placement-fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+:where(.v1-placement) .pie-segment { transition: all 0.3s ease; transform-origin: center; }
+:where(.v1-placement) .pie-segment:hover { filter: brightness(1.15); }
+:where(.v1-placement) .field { width: 100%; padding: 0.625rem 1rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; outline: none; transition: all .2s; }
+:where(.v1-placement) .field:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2); }

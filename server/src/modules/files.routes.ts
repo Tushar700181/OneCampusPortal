@@ -7,7 +7,7 @@ import { validate } from '../middleware/validate.js';
 
 export const filesRouter = Router();
 
-/** Streams a file from GridFS. Avatars are public; resumes are visible to their owner and the TPO only. */
+/** Streams a file from GridFS. Avatars and menu photos are public; resumes are visible to their owner and the TPO only. */
 filesRouter.get('/:id', optionalAuth, validate(idParam, 'params'), async (req, res) => {
   const id = oid(req.params.id as string);
   const file = await files().find({ _id: id }).next();
@@ -18,6 +18,6 @@ filesRouter.get('/:id', optionalAuth, validate(idParam, 'params'), async (req, r
     if (!user || (user.role !== 'tpo' && !meta.owner?.equals(user._id))) throw forbidden();
   }
   res.setHeader('Content-Type', meta.contentType ?? 'application/octet-stream');
-  res.setHeader('Cache-Control', meta.kind === 'avatar' ? 'public, max-age=86400' : 'private, no-store');
+  res.setHeader('Cache-Control', meta.kind === 'avatar' || meta.kind === 'menu' ? 'public, max-age=86400' : 'private, no-store');
   files().openDownloadStream(id).on('error', () => res.end()).pipe(res);
 });

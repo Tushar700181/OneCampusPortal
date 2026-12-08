@@ -10,14 +10,28 @@ import { emitTo } from '../realtime.js';
 export const leavesRouter = Router();
 leavesRouter.use(requireAuth);
 
+const optText = (max: number) => z.string().trim().max(max).optional().transform((v) => (v ? v : undefined));
+const phone = z.string().trim().regex(/^[0-9+\-\s]{7,15}$/, 'must be a phone number');
+
+/** Matches v1's Leave & Mess Rebate form: leave details plus optional mess rebate for the days away. */
 const applySchema = z
   .object({
-    leaveType: z.enum(['Home', 'Medical', 'Outing', 'Academic', 'Other']),
-    reason: z.string().trim().min(5).max(500),
+    leaveType: z.enum(['Home', 'Medical', 'Outing', 'Academic', 'Other', 'Family Emergency', 'Personal Work', 'Festival/Holiday']),
+    reason: z.string().trim().max(500).default(''),
     fromDate: z.coerce.date(),
     toDate: z.coerce.date(),
-    destination: z.string().trim().min(2).max(120),
-    parentContact: z.string().trim().regex(/^[0-9+\-\s]{7,15}$/, 'must be a phone number'),
+    outTime: optText(5),
+    destination: z.string().trim().min(2).max(200),
+    parentContact: phone,
+    parentName: optText(80),
+    studentPhone: phone.optional(),
+    alternatePhone: phone.optional().or(z.literal('').transform(() => undefined)),
+    semester: z.coerce.number().int().min(1).max(8).optional(),
+    branch: optText(30),
+    messRebate: z
+      .object({ reason: z.string().trim().min(2).max(60), from: z.coerce.date(), to: z.coerce.date() })
+      .refine((m) => m.to >= m.from, { path: ['to'], message: 'must be on or after the start date' })
+      .optional(),
   })
   .refine((v) => v.toDate >= v.fromDate, { path: ['toDate'], message: 'must be on or after the start date' });
 
@@ -31,8 +45,10 @@ leavesRouter.post('/', requireRole(['student']), validate(applySchema), async (r
   });
   if (overlapping) throw badRequest('You already have a leave for these dates');
   const now = new Date();
+  const { messRebate, ...rest } = req.body as z.infer<typeof applySchema>;
   const doc = {
-    ...req.body,
+    ...rest,
+    ...(messRebate && { messRebate: { ...messRebate, days: Math.round((+messRebate.to - +messRebate.from) / 86400000) + 1 } }),
     userId: user._id,
     studentName: user.fullName,
     idNumber: user.idNumber,

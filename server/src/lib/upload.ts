@@ -24,7 +24,7 @@ export const pdfUpload = multer({
 });
 
 /** Stores an uploaded file in MongoDB GridFS so it survives redeploys on free hosts with ephemeral disks. */
-export function saveToGridFS(file: Express.Multer.File, owner: ObjectId, kind: 'avatar' | 'resume'): Promise<ObjectId> {
+export function saveToGridFS(file: Express.Multer.File, owner: ObjectId, kind: 'avatar' | 'resume' | 'menu'): Promise<ObjectId> {
   return new Promise((resolve, reject) => {
     const stream = files().openUploadStream(file.originalname, {
       metadata: { owner, kind, contentType: file.mimetype },

@@ -118,6 +118,13 @@ export interface LeaveDoc {
   toDate: Date;
   destination: string;
   parentContact: string;
+  parentName?: string;
+  studentPhone?: string;
+  alternatePhone?: string;
+  outTime?: string;
+  semester?: number;
+  branch?: string;
+  messRebate?: { reason: string; from: Date; to: Date; days: number };
   status: (typeof LEAVE_STATUSES)[number];
   adminComment?: string;
   actualReturnDate?: Date;

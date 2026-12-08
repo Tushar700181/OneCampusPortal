@@ -1,22 +1,17 @@
-import { ExternalLink } from 'lucide-react';
-import { PageHeader } from '@/components/ui';
+import { Link } from 'react-router';
 
-/** The interactive building/floor maps from v1 are kept as-is and embedded here. */
+/** v1's interactive building/floor maps, kept as-is and shown full screen like v1 did. */
 export default function CampusMap() {
   return (
-    <>
-      <PageHeader
-        title="Campus map"
-        description="Pick a building on the left to see its floors and rooms, with directions."
-        actions={
-          <a href="/maps/index.html" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
-            <ExternalLink className="size-4" /> Open full screen
-          </a>
-        }
-      />
-      <div className="card overflow-hidden">
-        <iframe src="/maps/index.html" title="Campus map" className="h-[75vh] w-full border-0 bg-white" />
-      </div>
-    </>
+    <div style={{ position: 'fixed', inset: 0, background: '#fff' }}>
+      <iframe src="/maps/index.html" title="Campus map" style={{ width: '100%', height: '100%', border: 0 }} />
+      <Link
+        to="/"
+        title="Back to Home"
+        style={{ position: 'fixed', left: 16, bottom: 16, zIndex: 10, display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px', borderRadius: 999, background: '#111827', color: '#fff', fontFamily: 'DM Sans, sans-serif', fontWeight: 600, fontSize: 14, textDecoration: 'none', boxShadow: '0 8px 20px rgba(0,0,0,.25)' }}
+      >
+        <i className="fa-solid fa-house" /> Home
+      </Link>
+    </div>
   );
 }

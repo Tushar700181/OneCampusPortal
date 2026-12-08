@@ -1,0 +1,286 @@
+/* v1 styles (v1-myorders), scoped automatically from the original pages */
+
+/* from cafe/myorder.css */
+
+:where(.v1-myorders), :where(.v1-myorders) * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:where(.v1-myorders) {
+    --primary-green: #2f9476;
+    --primary-orange: #ff9f1c;
+    --text-dark: #2d3436;
+    --bg-gray: #f8f9fa;
+    --success-green: #51cf66;
+    --pending-orange: #fcc419;
+    --cancel-red: #ff6b6b;
+}
+
+:where(.v1-myorders) {
+    background-color: var(--bg-gray);
+    height: 100vh;
+    overflow: hidden;
+}
+
+:where(.v1-myorders) .container {
+    display: flex;
+    height: 100%;
+}
+
+/* SIDEBAR */
+:where(.v1-myorders) .sidebar {
+    width: 80px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    border-right: 1px solid #eee;
+    flex-shrink: 0;
+}
+
+:where(.v1-myorders) .sidebar .logo {
+    font-size: 24px;
+    color: var(--primary-green);
+    margin-bottom: 50px;
+}
+
+:where(.v1-myorders) .nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    align-items: center;
+}
+
+:where(.v1-myorders) .nav-links li a {
+    color: #aaa;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+:where(.v1-myorders) .nav-links li.active a,
+:where(.v1-myorders) .nav-links li a:hover {
+    background: var(--primary-green);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(47, 148, 118, 0.3);
+}
+
+:where(.v1-myorders) .logout {
+    margin-top: auto;
+}
+
+:where(.v1-myorders) .logout a {
+    color: #aaa;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+:where(.v1-myorders) .logout a:hover {
+    color: #ff4d4d;
+}
+
+/* MAIN CONTENT */
+:where(.v1-myorders) .menu-content {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+}
+
+/* HEADER */
+:where(.v1-myorders) .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+:where(.v1-myorders) .header-text h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+:where(.v1-myorders) .header-text h1 span {
+    color: var(--primary-orange);
+    font-weight: 400;
+}
+
+:where(.v1-myorders) .header-search {
+    background: #fff;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    border-radius: 50px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    width: 350px;
+    border: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+:where(.v1-myorders) .header-search:hover,
+:where(.v1-myorders) .header-search:focus-within {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border-color: #333;
+}
+
+:where(.v1-myorders) .header-search i {
+    color: #888;
+}
+
+:where(.v1-myorders) .header-search input {
+    border: none;
+    outline: none;
+    margin: 0 10px;
+    flex: 1;
+    font-size: 14px;
+}
+
+/* Status Colors & Badges */
+:where(.v1-myorders) .status-badge {
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    letter-spacing: 0.5px;
+}
+
+:where(.v1-myorders) .processing .status-badge {
+    color: var(--primary-green);
+    border: 1px solid rgba(47, 148, 118, 0.15);
+    background: rgba(47, 148, 118, 0.05);
+}
+
+:where(.v1-myorders) .history .status-badge {
+    color: #7f8c8d;
+    border: 1px solid #eee;
+    background: #fdfdfd;
+}
+
+/* Dynamic Status Overrides */
+:where(.v1-myorders) .status-cancelled {
+    color: var(--cancel-red) !important;
+    border-color: rgba(255, 107, 107, 0.2) !important;
+    background: rgba(255, 107, 107, 0.05) !important;
+}
+
+:where(.v1-myorders) .status-done,
+:where(.v1-myorders) .status-completed {
+    color: var(--success-green) !important;
+    border-color: rgba(81, 207, 102, 0.2) !important;
+    background: rgba(81, 207, 102, 0.05) !important;
+}
+
+:where(.v1-myorders) .status-pending {
+    color: var(--primary-orange) !important;
+    border-color: rgba(255, 159, 28, 0.2) !important;
+    background: rgba(255, 159, 28, 0.05) !important;
+}
+
+/* Order Cards */
+:where(.v1-myorders) .order-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+:where(.v1-myorders) .order-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+:where(.v1-myorders) .order-card.processing {
+    border-left: 6px solid var(--primary-green);
+}
+
+:where(.v1-myorders) .order-card.history {
+    border-left: 6px solid #e0e0e0;
+}
+
+:where(.v1-myorders) .order-info {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 2fr 1fr 0.8fr;
+    gap: 30px;
+    align-items: center;
+}
+
+:where(.v1-myorders) .info-group strong {
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #95a5a6;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+:where(.v1-myorders) .detail-row {
+    font-size: 15px;
+    color: var(--text-dark);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Empty State Styling */
+:where(.v1-myorders) .empty-state {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    border: 2px dashed #eee;
+    color: #999;
+    margin-top: 20px;
+}
+
+:where(.v1-myorders) .empty-state i {
+    font-size: 40px;
+    color: #eee;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Section Headings */
+:where(.v1-myorders) .main-title {
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+:where(.v1-myorders) .sub-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-top: 40px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+:where(.v1-myorders) .sub-heading span {
+    background: var(--primary-green);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}

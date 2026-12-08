@@ -95,6 +95,13 @@ export interface Leave {
   toDate: string;
   destination: string;
   parentContact: string;
+  parentName?: string;
+  studentPhone?: string;
+  alternatePhone?: string;
+  outTime?: string;
+  semester?: number;
+  branch?: string;
+  messRebate?: { reason: string; from: string; to: string; days: number };
   status: LeaveStatus;
   adminComment?: string;
   actualReturnDate?: string;
