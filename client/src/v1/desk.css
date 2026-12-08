@@ -1,0 +1,443 @@
+/* v1 styles (v1-desk), scoped automatically from the original pages */
+
+/* from complaint_dashboard.css */
+/* Modern SaaS Dashboard Theme */
+:where(.v1-desk) {
+  /* Core Colors */
+  --primary: #4F46E5;
+  /* Indigo 600 */
+  --primary-hover: #4338ca;
+  --secondary: #64748b;
+  /* Slate 500 */
+  --success: #10b981;
+  /* Emerald 500 */
+  --warning: #f59e0b;
+  /* Amber 500 */
+  --danger: #ef4444;
+  /* Red 500 */
+  --info: #3b82f6;
+  /* Blue 500 */
+
+  /* Backgrounds */
+  --bg-body: #f3f4f6;
+  /* Cool Gray 100 */
+  --bg-surface: #ffffff;
+  --bg-sidebar: #1e293b;
+  /* Slate 800 */
+
+  /* Text */
+  --text-main: #111827;
+  /* Gray 900 */
+  --text-secondary: #6b7280;
+  /* Gray 500 */
+  --text-on-dark: #f8fafc;
+  /* Slate 50 */
+
+  /* Borders & Shadows */
+  --border-color: #e5e7eb;
+  /* Gray 200 */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+:where(.v1-desk), :where(.v1-desk) * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.v1-desk) {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar */
+:where(.v1-desk) .sidebar {
+  width: 260px;
+  background-color: var(--bg-sidebar);
+  color: var(--text-on-dark);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+:where(.v1-desk) .sidebar-header {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+:where(.v1-desk) .brand-icon {
+  margin-right: 12px;
+  color: var(--primary);
+}
+
+:where(.v1-desk) .nav-links {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:where(.v1-desk) .nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 6px;
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+:where(.v1-desk) .nav-item:hover,
+:where(.v1-desk) .nav-item.active {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+:where(.v1-desk) .nav-item svg {
+  margin-right: 12px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Main Content */
+:where(.v1-desk) .main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* Top Bar */
+:where(.v1-desk) .top-bar {
+  height: 64px;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+:where(.v1-desk) .search-container {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-body);
+  padding: 8px 16px;
+  border-radius: 8px;
+  width: 400px;
+}
+
+:where(.v1-desk) .search-container input {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-left: 8px;
+  width: 100%;
+  font-size: 0.875rem;
+  color: var(--text-main);
+}
+
+:where(.v1-desk) .user-profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+:where(.v1-desk) .avatar {
+  width: 36px;
+  height: 36px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Dashboard Content */
+:where(.v1-desk) .dashboard-container {
+  padding: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+:where(.v1-desk) .page-header {
+  margin-bottom: 32px;
+}
+
+:where(.v1-desk) .page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Stats Cards */
+:where(.v1-desk) .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+:where(.v1-desk) .stat-card {
+  background-color: var(--bg-surface);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+:where(.v1-desk) .stat-label {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+:where(.v1-desk) .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+:where(.v1-desk) .stat-trend {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:where(.v1-desk) .trend-up {
+  color: var(--success);
+}
+
+:where(.v1-desk) .trend-down {
+  color: var(--danger);
+}
+
+/* Table Section */
+:where(.v1-desk) .table-container {
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+:where(.v1-desk) .table-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+:where(.v1-desk) .table-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+:where(.v1-desk) .table-actions button {
+  padding: 8px 16px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 0.2s;
+}
+
+:where(.v1-desk) .table-actions button:hover {
+  background-color: var(--primary-hover);
+}
+
+:where(.v1-desk) table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+:where(.v1-desk) th {
+  text-align: left;
+  padding: 16px 24px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: #f9fafb;
+}
+
+:where(.v1-desk) td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.875rem;
+}
+
+:where(.v1-desk) tr:last-child td {
+  border-bottom: none;
+}
+
+:where(.v1-desk) tr:hover td {
+  background-color: #f9fafb;
+}
+
+/* Status Badges */
+:where(.v1-desk) .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+:where(.v1-desk) .status-open {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+:where(.v1-desk) .status-pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+:where(.v1-desk) .status-resolved {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+:where(.v1-desk) .priority-high {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+:where(.v1-desk) .priority-normal {
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+:where(.v1-desk) .priority-medium {
+  color: var(--warning);
+}
+
+:where(.v1-desk) .priority-low {
+  color: var(--secondary);
+}
+
+/* Modal Background */
+:where(.v1-desk) .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+:where(.v1-desk) .modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal Content */
+:where(.v1-desk) .modal-content {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+}
+
+:where(.v1-desk) .modal-overlay.open .modal-content {
+  transform: translateY(0);
+}
+
+:where(.v1-desk) .modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+:where(.v1-desk) .close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+:where(.v1-desk) .modal-body {
+  padding: 24px;
+}
+
+/* Form Styles */
+:where(.v1-desk) .input-group {
+  margin-bottom: 16px;
+}
+
+:where(.v1-desk) .input-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+:where(.v1-desk) .form-select,
+:where(.v1-desk) .form-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+:where(.v1-desk) .form-select:focus,
+:where(.v1-desk) .form-textarea:focus {
+  border-color: var(--primary);
+}
+
+:where(.v1-desk) .form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+/* React port additions */
+:where(.v1-desk) .status-rejected { background: #fee2e2; color: #b91c1c; }
+:where(.v1-desk) .dept-pick { border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 13px; color: #334155; background: #fff; }

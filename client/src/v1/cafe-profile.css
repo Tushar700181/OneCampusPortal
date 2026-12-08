@@ -1,0 +1,499 @@
+/* v1 styles (v1-cafeprofile), scoped automatically from the original pages */
+
+/* from cafe/profile.css */
+
+:where(.v1-cafeprofile), :where(.v1-cafeprofile) * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:where(.v1-cafeprofile) {
+    --primary-green: #2f9476;
+    --text-dark: #2d3436;
+    --bg-gray: #f8f9fa;
+}
+
+:where(.v1-cafeprofile) {
+    background-color: var(--bg-gray);
+    height: 100vh;
+    overflow: hidden;
+}
+
+:where(.v1-cafeprofile) .container {
+    display: flex;
+    height: 100%;
+}
+
+/* SIDEBAR */
+:where(.v1-cafeprofile) .sidebar {
+    width: 80px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+    border-right: 1px solid #eee;
+}
+
+:where(.v1-cafeprofile) .sidebar .logo {
+    font-size: 24px;
+    color: var(--primary-green);
+    margin-bottom: 50px;
+}
+
+:where(.v1-cafeprofile) .nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    align-items: center;
+}
+
+:where(.v1-cafeprofile) .nav-links li a {
+    color: #aaa;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    transition: all 0.3s;
+}
+
+:where(.v1-cafeprofile) .nav-links li.active a,
+:where(.v1-cafeprofile) .nav-links li a:hover {
+    background: var(--primary-green);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(47, 148, 118, 0.3);
+}
+
+:where(.v1-cafeprofile) .logout {
+    margin-top: auto;
+}
+
+:where(.v1-cafeprofile) .logout a {
+    color: #aaa;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+:where(.v1-cafeprofile) .logout a:hover {
+    color: #ff4d4d;
+}
+
+/* MAIN CONTENT */
+:where(.v1-cafeprofile) .profile-content {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+}
+
+/* HEADER */
+:where(.v1-cafeprofile) .top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+:where(.v1-cafeprofile) .header-text .date {
+    font-size: 14px;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+}
+
+:where(.v1-cafeprofile) .header-text h1 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #333;
+}
+
+:where(.v1-cafeprofile) .header-text h1 span {
+    color: #ff9f1c;
+    font-weight: 400;
+}
+
+:where(.v1-cafeprofile) .section-title {
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* PROFILE GRID */
+:where(.v1-cafeprofile) .profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Personal Details Card */
+:where(.v1-cafeprofile) .profile-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+:where(.v1-cafeprofile) .profile-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+:where(.v1-cafeprofile) .user-avatar-small {
+    font-size: 50px;
+    color: var(--primary-green);
+    margin-bottom: 25px;
+}
+
+:where(.v1-cafeprofile) .details-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    /* Name is longer, Roll No is shorter */
+    gap: 20px 30px;
+}
+
+:where(.v1-cafeprofile) .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+:where(.v1-cafeprofile) .detail-item label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #95a5a6;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    margin-bottom: 4px;
+}
+
+:where(.v1-cafeprofile) .detail-item span {
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+/* Locations Section */
+:where(.v1-cafeprofile) .locations-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+:where(.v1-cafeprofile) .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+:where(.v1-cafeprofile) .section-header-row h3 {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+:where(.v1-cafeprofile) .add-loc-btn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+:where(.v1-cafeprofile) .add-loc-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+:where(.v1-cafeprofile) .location-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+:where(.v1-cafeprofile) .location-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fcfcfc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+:where(.v1-cafeprofile) .location-box:hover {
+    border-color: #2f9476;
+    background: #f1f9f6;
+}
+
+:where(.v1-cafeprofile) .location-box.is-active {
+    background: #e8f5e9;
+    border-color: #2f9476;
+    box-shadow: 0 4px 12px rgba(47, 148, 118, 0.1);
+}
+
+:where(.v1-cafeprofile) .location-box:not(.is-active) {
+    opacity: 0.6;
+    filter: grayscale(80%);
+}
+
+:where(.v1-cafeprofile) .location-box:not(.is-active):hover {
+    opacity: 0.9;
+    filter: grayscale(0%);
+}
+
+:where(.v1-cafeprofile) .active-indicator {
+    display: none;
+    color: #2f9476;
+    font-size: 18px;
+    margin-right: 5px;
+}
+
+:where(.v1-cafeprofile) .location-box.is-active .active-indicator {
+    display: flex;
+}
+
+:where(.v1-cafeprofile) .location-box>i.fa-location-dot,
+:where(.v1-cafeprofile) .location-box>i.fa-house {
+    font-size: 20px;
+    color: #888;
+    background: #f0faf7;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+:where(.v1-cafeprofile) .loc-info h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+:where(.v1-cafeprofile) .loc-info p {
+    margin: 2px 0 0;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+:where(.v1-cafeprofile) .primary-tag {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 9px;
+    background: #eaf4f1;
+    color: var(--primary-green);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+:where(.v1-cafeprofile) .delete-loc-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #ffdce0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+:where(.v1-cafeprofile) .delete-loc-btn:hover {
+    color: #ff4d4d;
+    background: #fff5f5;
+}
+
+/* MODAL STYLES */
+:where(.v1-cafeprofile) .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+:where(.v1-cafeprofile) .modal {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+:where(.v1-cafeprofile) .modal h2 {
+    font-size: 1.25rem;
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+:where(.v1-cafeprofile) .form-group {
+    margin-bottom: 20px;
+}
+
+:where(.v1-cafeprofile) .form-group label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+:where(.v1-cafeprofile) .form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+:where(.v1-cafeprofile) .form-group input:focus {
+    border-color: var(--primary-green);
+}
+
+:where(.v1-cafeprofile) .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+:where(.v1-cafeprofile) .cancel-btn {
+    background: #f5f5f5;
+    color: #666;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+:where(.v1-cafeprofile) .save-btn {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    :where(.v1-cafeprofile) .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FAVOURITES */
+:where(.v1-cafeprofile) .favourites-section h3 {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+    font-size: 1.2rem;
+}
+
+:where(.v1-cafeprofile) .favourites-section h3 i {
+    color: #ff4d4d;
+    margin-left: 5px;
+}
+
+:where(.v1-cafeprofile) .fav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+:where(.v1-cafeprofile) .food-card-mini {
+    background: white;
+    padding: 12px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+    border: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+:where(.v1-cafeprofile) .food-card-mini:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+:where(.v1-cafeprofile) .food-card-mini img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+:where(.v1-cafeprofile) .mini-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+:where(.v1-cafeprofile) .mini-info h4 {
+    font-size: 14px;
+    color: #333;
+}
+
+:where(.v1-cafeprofile) .mini-info span {
+    font-size: 11px;
+    color: #888;
+}
+
+:where(.v1-cafeprofile) .mini-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+:where(.v1-cafeprofile) .mini-footer .price {
+    font-weight: 700;
+    color: var(--primary-green);
+    font-size: 14px;
+}
+
+:where(.v1-cafeprofile) .mini-footer button {
+    background: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}

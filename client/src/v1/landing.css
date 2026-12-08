@@ -1,0 +1,569 @@
+/* v1 styles (v1-landing), scoped automatically from the original pages */
+
+/* from landing/index.html */
+
+        /* ─── TOKENS ─────────────────────────────────── */
+        :where(.v1-landing) {
+            --cream:     #fdf8f2;
+            --warm-white:#fff9f4;
+            --peach-1:   #f5d5b8;
+            --peach-2:   #e8b48a;
+            --gold:      #c8882a;
+            --gold-soft: #d4a05a;
+            --text-dark: #2a1f14;
+            --text-mid:  #6b4e35;
+            --text-light:#a87d56;
+            --border:    rgba(200,136,42,0.18);
+        }
+
+        :where(.v1-landing), :where(.v1-landing) * { margin:0; padding:0; box-sizing:border-box; }
+
+        :where(.v1-landing) { scroll-behavior: smooth; }
+
+        :where(.v1-landing) {
+            background: var(--cream);
+            color: var(--text-dark);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+
+
+        /* ─── NAVBAR ─────────────────────────────────── */
+        :where(.v1-landing) .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 60px;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(253,248,242,0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            transition: padding 0.3s ease;
+        }
+
+        :where(.v1-landing) .navbar.scrolled { padding: 14px 60px; }
+
+        :where(.v1-landing) .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: 0.5px;
+        }
+        :where(.v1-landing) .logo span { color: var(--gold); }
+
+        :where(.v1-landing) .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 36px;
+        }
+
+        :where(.v1-landing) .nav-links a {
+            color: var(--text-mid);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            transition: color 0.25s;
+            position: relative;
+        }
+
+        :where(.v1-landing) .nav-links a::after {
+            content:'';
+            position:absolute; bottom:-3px; left:0;
+            width:0; height:1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        :where(.v1-landing) .nav-links a:hover { color: var(--gold); }
+        :where(.v1-landing) .nav-links a:hover::after { width:100%; }
+
+        :where(.v1-landing) #auth-btn.login-state {
+            background: var(--text-dark);
+            color: var(--cream) !important;
+            padding: 8px 22px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.25s, transform 0.2s;
+        }
+        :where(.v1-landing) #auth-btn.login-state::after { display:none; }
+        :where(.v1-landing) #auth-btn.login-state:hover {
+            background: var(--gold);
+            transform: translateY(-1px);
+        }
+
+        /* Profile dropdown */
+        :where(.v1-landing) .auth-item { position:relative; display:flex; align-items:center; }
+        :where(.v1-landing) .profile-dropdown {
+            position:absolute; top:100%; right:0;
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius:14px;
+            min-width:200px; padding:8px 0;
+            margin-top:14px;
+            opacity:0; visibility:hidden;
+            transform:translateY(8px);
+            transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+            box-shadow: 0 20px 50px rgba(42,31,20,0.12);
+            z-index:2000;
+        }
+        :where(.v1-landing) .auth-item:hover .profile-dropdown { opacity:1; visibility:visible; transform:translateY(0); }
+        :where(.v1-landing) .dropdown-header { padding:14px 18px; border-bottom:1px solid var(--border); margin-bottom:4px; }
+        :where(.v1-landing) .dropdown-header .user-name { font-size:0.9rem; font-weight:500; color:var(--text-dark); }
+        :where(.v1-landing) .dropdown-header .user-role { font-size:0.72rem; color:var(--gold); text-transform:uppercase; letter-spacing:0.5px; margin-top:3px; }
+        :where(.v1-landing) .dropdown-link {
+            display:flex; align-items:center; gap:10px;
+            padding:10px 18px;
+            color:var(--text-mid) !important;
+            text-decoration:none; font-size:0.87rem;
+            transition:0.2s; width:100%; border:none;
+            background:transparent; cursor:pointer; text-align:left;
+        }
+        :where(.v1-landing) .dropdown-link:hover { background:rgba(200,136,42,0.07); color:var(--gold) !important; }
+        :where(.v1-landing) .dropdown-link i { width:20px; text-align:center; opacity:0.7; }
+        :where(.v1-landing) .dropdown-divider { height:1px; background:var(--border); margin:5px 0; }
+        :where(.v1-landing) .logout-link { color:#c0604a !important; }
+
+        /* ─── HERO SECTION ───────────────────────────── */
+        :where(.v1-landing) .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            position: relative;
+        }
+
+
+
+        :where(.v1-landing) .hero-eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 22px;
+            opacity: 0;
+            animation: v1-landing-fadeUp 0.8s 0.2s ease forwards;
+        }
+
+        :where(.v1-landing) .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.2rem, 7vw, 6.5rem);
+            font-weight: 300;
+            line-height: 1.08;
+            color: var(--text-dark);
+            margin-bottom: 28px;
+            opacity: 0;
+            animation: v1-landing-fadeUp 0.9s 0.35s ease forwards;
+        }
+
+        :where(.v1-landing) .hero-title em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        :where(.v1-landing) .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 300;
+            max-width: 480px;
+            line-height: 1.75;
+            margin-bottom: 44px;
+            opacity: 0;
+            animation: v1-landing-fadeUp 0.9s 0.5s ease forwards;
+        }
+
+        :where(.v1-landing) .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            opacity: 0;
+            animation: v1-landing-fadeUp 0.9s 0.65s ease forwards;
+        }
+
+        :where(.v1-landing) .btn-primary {
+            padding: 13px 34px;
+            background: var(--text-dark);
+            color: var(--cream);
+            border-radius: 100px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+            box-shadow: 0 4px 20px rgba(42,31,20,0.15);
+        }
+        :where(.v1-landing) .btn-primary:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(200,136,42,0.3);
+        }
+
+        :where(.v1-landing) .btn-outline {
+            padding: 13px 34px;
+            background: transparent;
+            color: var(--text-dark);
+            border: 1.5px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.88rem;
+            font-weight: 400;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            transition: border-color 0.25s, color 0.25s, transform 0.2s;
+        }
+        :where(.v1-landing) .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* ─── QUICK ACCESS GRID ──────────────────────── */
+        :where(.v1-landing) .quick-grid {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 60px;
+            opacity: 0;
+            animation: v1-landing-fadeUp 1s 0.85s ease forwards;
+        }
+
+        :where(.v1-landing) .quick-chip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 22px;
+            background: var(--warm-white);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            text-decoration: none;
+            color: var(--text-mid);
+            font-size: 0.84rem;
+            font-weight: 400;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        :where(.v1-landing) .quick-chip i {
+            color: var(--gold-soft);
+            font-size: 0.9rem;
+            transition: transform 0.25s;
+        }
+
+        :where(.v1-landing) .quick-chip:hover {
+            background: var(--peach-1);
+            border-color: var(--peach-2);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200,136,42,0.12);
+        }
+
+        :where(.v1-landing) .quick-chip:hover i { transform: scale(1.15); }
+
+        /* ─── SECTION DIVIDER ────────────────────────── */
+        :where(.v1-landing) .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 0 60px;
+            margin: 20px 0;
+        }
+        :where(.v1-landing) .section-divider span {
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            white-space: nowrap;
+        }
+        :where(.v1-landing) .divider-line {
+            flex:1; height:1px;
+            background: linear-gradient(90deg, var(--border), transparent);
+        }
+        :where(.v1-landing) .divider-line.right {
+            background: linear-gradient(270deg, var(--border), transparent);
+        }
+
+        /* ─── BELT SLIDESHOW ─────────────────────────── */
+        :where(.v1-landing) .slideshow-belt {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: var(--text-dark);
+        }
+
+        :where(.v1-landing) .belt-track {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        :where(.v1-landing) .belt-slide {
+            min-width: 100%;
+            height: 420px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        :where(.v1-landing) .belt-slide-bg {
+            position: absolute; inset:0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s ease;
+            transform: scale(1.05);
+        }
+
+        :where(.v1-landing) .belt-slide.active .belt-slide-bg {
+            transform: scale(1);
+        }
+
+        :where(.v1-landing) .belt-slide::after {
+            content:'';
+            position:absolute; inset:0;
+            background: linear-gradient(
+                135deg,
+                rgba(42,31,20,0.72) 0%,
+                rgba(200,136,42,0.18) 100%
+            );
+        }
+
+        :where(.v1-landing) .belt-content {
+            position: relative;
+            z-index:2;
+            text-align: center;
+            color: white;
+            padding: 40px;
+            max-width: 640px;
+        }
+
+        :where(.v1-landing) .belt-tag {
+            display: inline-block;
+            padding: 5px 16px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 100px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+            background: rgba(255,255,255,0.08);
+        }
+
+        :where(.v1-landing) .belt-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            margin-bottom: 14px;
+            line-height: 1.1;
+        }
+
+        :where(.v1-landing) .belt-content p {
+            font-size: 0.92rem;
+            opacity: 0.8;
+            font-weight: 300;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        :where(.v1-landing) .belt-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 28px;
+            background: var(--gold);
+            color: white;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.25s, transform 0.2s;
+        }
+        :where(.v1-landing) .belt-cta:hover {
+            background: #b07420;
+            transform: translateY(-2px);
+        }
+
+        /* Belt Controls */
+        :where(.v1-landing) .belt-controls {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        :where(.v1-landing) .belt-arrow {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            display: flex; align-items:center; justify-content:center;
+            cursor: pointer;
+            transition: background 0.25s;
+            font-size: 0.85rem;
+        }
+        :where(.v1-landing) .belt-arrow:hover { background: rgba(200,136,42,0.7); border-color:var(--gold); }
+
+        :where(.v1-landing) .belt-dots { display:flex; gap:8px; }
+        :where(.v1-landing) .belt-dot {
+            width:8px; height:8px;
+            border-radius:50%;
+            background: rgba(255,255,255,0.35);
+            cursor:pointer;
+            transition: background 0.25s, transform 0.25s;
+        }
+        :where(.v1-landing) .belt-dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* Progress bar */
+        :where(.v1-landing) .belt-progress {
+            position:absolute; bottom:0; left:0;
+            height:3px;
+            background: var(--gold);
+            width:0%;
+            transition: width 0.1s linear;
+            z-index:10;
+        }
+
+        /* ─── FEATURES STRIP ─────────────────────────── */
+        :where(.v1-landing) .features-strip {
+            padding: 80px 60px;
+            background: var(--warm-white);
+        }
+
+        :where(.v1-landing) .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        :where(.v1-landing) .feature-card {
+            padding: 36px 30px;
+            background: var(--warm-white);
+            transition: background 0.25s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            border-right: 1px solid var(--border);
+        }
+        :where(.v1-landing) .feature-card:last-child { border-right: none; }
+
+        :where(.v1-landing) .feature-card:hover { background: var(--peach-1); }
+
+        :where(.v1-landing) .feature-icon {
+            width: 44px; height: 44px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex; align-items:center; justify-content:center;
+            margin-bottom: 20px;
+            transition: background 0.25s, border-color 0.25s;
+        }
+        :where(.v1-landing) .feature-card:hover .feature-icon {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+        :where(.v1-landing) .feature-icon i {
+            color: var(--gold);
+            font-size: 1rem;
+            transition: color 0.25s;
+        }
+        :where(.v1-landing) .feature-card:hover .feature-icon i { color: white; }
+
+        :where(.v1-landing) .feature-card h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+        :where(.v1-landing) .feature-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ─── FOOTER MINIMAL ─────────────────────────── */
+        :where(.v1-landing) .footer {
+            padding: 30px 60px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        :where(.v1-landing) .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        :where(.v1-landing) .footer-logo span { color: var(--gold); }
+        :where(.v1-landing) .footer p { font-size:0.78rem; color:var(--text-light); }
+
+
+
+        /* ─── TOAST ──────────────────────────────────── */
+        :where(.v1-landing) .toast-container {
+            position:fixed; bottom:30px; left:50%;
+            transform:translateX(-50%) translateY(100px);
+            background: var(--text-dark);
+            color: var(--cream);
+            padding:12px 26px;
+            border-radius:100px;
+            font-size:0.85rem;
+            font-weight:400;
+            box-shadow: 0 10px 30px rgba(42,31,20,0.25);
+            z-index:5000;
+            display:flex; align-items:center; gap:10px;
+            transition: transform 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+            pointer-events:none;
+            border: 1px solid rgba(200,136,42,0.3);
+        }
+        :where(.v1-landing) .toast-container.show { transform:translateX(-50%) translateY(0); }
+        :where(.v1-landing) .toast-container i { color: var(--gold-soft); }
+
+        /* ─── KEYFRAMES ──────────────────────────────── */
+        @keyframes v1-landing-fadeUp {
+            from { opacity:0; transform:translateY(22px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+
+
+        /* ─── RESPONSIVE ─────────────────────────────── */
+        @media (max-width: 768px) {
+            :where(.v1-landing) .navbar { padding: 16px 24px; }
+            :where(.v1-landing) .navbar.scrolled { padding: 12px 24px; }
+            :where(.v1-landing) .nav-links { gap: 16px; }
+            :where(.v1-landing) .nav-links li:not(.auth-item):not(:last-child) { display:none; }
+            :where(.v1-landing) .hero { padding: 100px 24px 60px; }
+            :where(.v1-landing) .section-divider { padding: 0 24px; }
+            :where(.v1-landing) .features-strip { padding: 50px 24px; }
+            :where(.v1-landing) .features-grid { grid-template-columns: 1fr 1fr; }
+            :where(.v1-landing) .feature-card { border-bottom: 1px solid var(--border); }
+            :where(.v1-landing) .footer { padding: 24px; flex-direction:column; gap:10px; text-align:center; }
+        }
+    
+/* React port: the progress bar runs as a CSS animation, restarted by remounting it on each slide */
+:where(.v1-landing) .belt-progress-run { animation: v1-landing-belt linear forwards; }
+@keyframes v1-landing-belt { from { width: 0%; } to { width: 100%; } }
+:where(.v1-landing) .slideshow-belt { background: linear-gradient(135deg, #2a1f14, #4a3420); }

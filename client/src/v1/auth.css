@@ -1,0 +1,403 @@
+/* v1 styles (v1-auth), scoped automatically from the original pages */
+
+/* from login/style.css */
+:where(.v1-auth), :where(.v1-auth) * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+:where(.v1-auth) {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #000000;
+  overflow: hidden;
+  position: relative;
+  color: white;
+}
+
+/* Video Background */
+:where(.v1-auth) .video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Login Card */
+:where(.v1-auth) .login-card {
+  position: relative;
+  z-index: 10;
+  width: 380px;
+  background: rgba(20, 20, 35, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Transition for height change */
+  transition: height 0.3s ease;
+}
+
+/* Signup Card Specifics */
+:where(.v1-auth) .signup-card {
+  width: 500px;
+  /* Wider for better layout */
+  max-height: 90vh;
+  /* Don't overflow screen height */
+  overflow-y: auto;
+  /* Scroll if needed */
+  padding: 30px 40px;
+}
+
+/* Scrollbar Styling for Signup */
+:where(.v1-auth) .signup-card::-webkit-scrollbar {
+  width: 8px;
+}
+
+:where(.v1-auth) .signup-card::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+:where(.v1-auth) .signup-card::-webkit-scrollbar-thumb {
+  background: rgba(0, 255, 136, 0.3);
+  border-radius: 4px;
+}
+
+:where(.v1-auth) .signup-card h2 {
+  margin-bottom: 20px;
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+:where(.v1-auth) .profile-logo {
+  font-size: 80px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #00ff88, #00d2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px rgba(0, 255, 136, 0.3));
+  animation: v1-auth-floatLogo 5s ease-in-out infinite;
+}
+
+@keyframes v1-auth-floatLogo {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Form Styles */
+:where(.v1-auth) form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  /* Reduced gap for compact look */
+}
+
+/* Grid Layout for Signup */
+:where(.v1-auth) .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+:where(.v1-auth) .input-group {
+  position: relative;
+  width: 100%;
+}
+
+:where(.v1-auth) .input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  /* Default center vertical */
+  transform: translateY(-50%);
+  color: #00ffcc;
+  font-size: 16px;
+  transition: 0.3s;
+  pointer-events: none;
+  /* Let clicks pass through */
+}
+
+/* Special handling for icon in textarea */
+:where(.v1-auth) .input-group textarea+i {
+  top: 20px;
+}
+
+/* Use specific class if needed, or target based on child type */
+:where(.v1-auth) .input-group:has(textarea) i {
+  top: 20px;
+  transform: none;
+}
+
+:where(.v1-auth) .input-group input,
+:where(.v1-auth) .input-group select,
+:where(.v1-auth) .input-group textarea {
+  width: 100%;
+  padding: 12px 15px 12px 45px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+:where(.v1-auth) .input-group textarea {
+  border-radius: 20px;
+  /* Slight less round regarding multiline */
+  resize: none;
+}
+
+/* Remove default appearance for select */
+:where(.v1-auth) .input-group select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Add custom arrow for select */
+:where(.v1-auth) .input-group:has(select)::after {
+  content: '\f078';
+  /* FontAwesome Chevron Down */
+  font-family: 'Font Awesome 7 Free', 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #00ffcc;
+  pointer-events: none;
+  font-size: 12px;
+}
+
+:where(.v1-auth) .input-group input::placeholder,
+:where(.v1-auth) .input-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+:where(.v1-auth) .input-group option {
+  background-color: #0f1c24;
+  /* Dark background for dropdown options */
+  color: white;
+}
+
+:where(.v1-auth) .input-group input:focus,
+:where(.v1-auth) .input-group select:focus,
+:where(.v1-auth) .input-group textarea:focus {
+  background: rgba(0, 255, 136, 0.05);
+  border-color: #00ff88;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+}
+
+/* Date Input Styling */
+:where(.v1-auth) .date-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+/* Radio Button Group */
+:where(.v1-auth) .role-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+:where(.v1-auth) .role-selection label {
+  font-size: 14px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+:where(.v1-auth) .radio-group {
+  display: flex;
+  gap: 20px;
+}
+
+:where(.v1-auth) .radio-container {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-left: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+  user-select: none;
+}
+
+:where(.v1-auth) .radio-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+:where(.v1-auth) .radio-checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 20px;
+  width: 20px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+:where(.v1-auth) .radio-container:hover input~.radio-checkmark {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+:where(.v1-auth) .radio-container input:checked~.radio-checkmark {
+  background-color: #00ff88;
+  border-color: #00ff88;
+  box-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+}
+
+:where(.v1-auth) .radio-checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+:where(.v1-auth) .radio-container input:checked~.radio-checkmark:after {
+  display: block;
+}
+
+:where(.v1-auth) .radio-container .radio-checkmark:after {
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #000;
+}
+
+/* Buttons */
+:where(.v1-auth) .signin-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+  box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+}
+
+:where(.v1-auth) .signin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 176, 155, 0.5);
+  filter: brightness(1.1);
+}
+
+:where(.v1-auth) .divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  margin: 25px 0;
+}
+
+:where(.v1-auth) .create-account-btn {
+  width: 100%;
+  padding: 12px;
+  background: transparent;
+  border: 2px solid #00d2ff;
+  border-radius: 30px;
+  color: #00d2ff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+:where(.v1-auth) .create-account-btn:hover {
+  background: rgba(0, 210, 255, 0.1);
+  color: white;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Animations - Role change transition */
+:where(.v1-auth) .role-fields {
+  animation: v1-auth-fadeIn 0.4s ease;
+}
+
+@keyframes v1-auth-fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 550px) {
+  :where(.v1-auth) .signup-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  :where(.v1-auth) .form-grid {
+    grid-template-columns: 1fr;
+    /* Stack on mobile */
+  }
+
+  :where(.v1-auth) .login-card {
+    width: 90%;
+    padding: 30px;
+  }
+}
+/* React port additions (inline styles from the v1 pages, plus the demo-account row) */
+:where(.v1-auth) .card-title { margin-bottom: 8px; font-weight: 500; color: #e0e0e0; font-size: 1.5rem; }
+:where(.v1-auth) .card-sub { text-align: center; color: rgba(255, 255, 255, 0.8); margin-bottom: 20px; font-size: 0.9rem; }
+:where(.v1-auth) .form-error { color: #ff6b6b; text-align: center; font-size: 0.85rem; }
+:where(.v1-auth) .form-success { color: #51cf66; text-align: center; font-size: 0.85rem; }
+:where(.v1-auth) .subtle-link { color: rgba(255, 255, 255, 0.4); text-decoration: none; font-size: 0.8rem; transition: 0.3s; }
+:where(.v1-auth) .subtle-link:hover { color: #00ffcc; }
+:where(.v1-auth) .signin-btn:disabled { opacity: 0.7; cursor: wait; }
+:where(.v1-auth) .demo-box { width: 100%; margin-top: 22px; padding-top: 16px; border-top: 1px dashed rgba(255, 255, 255, 0.12); }
+:where(.v1-auth) .demo-box p { text-align: center; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-bottom: 10px; }
+:where(.v1-auth) .demo-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+:where(.v1-auth) .demo-pills button {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 30px; font-size: 0.75rem; color: #d9fff3;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(0, 255, 204, 0.25); cursor: pointer; transition: 0.3s;
+}
+:where(.v1-auth) .demo-pills button i { color: #00ffcc; font-size: 0.75rem; }
+:where(.v1-auth) .demo-pills button:hover { background: rgba(0, 255, 136, 0.12); border-color: #00ff88; box-shadow: 0 0 12px rgba(0, 255, 136, 0.2); }
+:where(.v1-auth) .input-group .input-hint { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 0.7rem; color: rgba(255,255,255,0.5); pointer-events: none; }
+:where(.v1-auth) .role-fields { display: flex; flex-direction: column; gap: 15px; }
+:where(.v1-auth) .field-label { display: block; font-size: 14px; color: #ccc; font-weight: 500; }
+:where(.v1-auth) .radio-group { flex-wrap: wrap; row-gap: 10px; }
+@media (max-height: 760px) { :where(.v1-auth) .login-card:not(.signup-card) { padding: 28px 40px; } :where(.v1-auth) .profile-logo { font-size: 64px; margin-bottom: 12px; } }

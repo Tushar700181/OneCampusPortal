@@ -1,108 +1,260 @@
-import { ArrowRight, CalendarClock, ChefHat, GraduationCap, Code2, MessageSquareWarning, Plane, Radio, ShieldCheck, Map } from 'lucide-react';
-import { Link } from 'react-router';
-import { Logo } from '@/components/Logo';
-import { Button } from '@/components/ui';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { Link, useNavigate } from 'react-router';
+import { toast } from 'sonner';
 import { useAuth } from '@/lib/auth';
+import { linksFor, useLogout } from '@/v1/common';
+import '@/v1/landing.css';
 
-const FEATURES = [
-  { icon: ChefHat, title: 'Campus food ordering', text: 'Browse cafe menus, order in a tap, and watch the status change live as the kitchen accepts, prepares and hands it over.' },
-  { icon: CalendarClock, title: 'Faculty availability', text: 'See who is free right now, worked out from the timetable, personal blocks and manual status. Book an appointment in a free period.' },
-  { icon: MessageSquareWarning, title: 'Complaints that get routed', text: 'Raise a ticket and it lands in the right office’s queue (Hostel, Mess or Academic) with a tracking ID and replies.' },
-  { icon: Plane, title: 'Hostel leave approvals', text: 'Apply for leave, get approved by the warden, and mark your return. Overlapping requests are caught automatically.' },
-  { icon: GraduationCap, title: 'Placement hub', text: 'Open drives with countdowns, one-click applications with a PDF resume, alumni, and live statistics with charts.' },
-  { icon: Map, title: 'Interactive campus map', text: 'Every building, floor and room, with directions, so freshers never get lost again.' },
+const SLIDES = [
+  {
+    tag: 'Academic',
+    title: ['Know When Your', 'Faculty Is Free'],
+    text: 'No more wandering hallways. Check real-time faculty availability and book your sessions instantly.',
+    cta: 'Check Status',
+    key: 'faculty' as const,
+    image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1920&q=80',
+  },
+  {
+    tag: 'Campus Life',
+    title: ['Skip the Queue,', 'Order Online'],
+    text: "Browse today's menu and place your cafe order before you even step out the door.",
+    cta: 'Order Now',
+    key: 'cafe' as const,
+    image: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80',
+  },
+  {
+    tag: 'Career',
+    title: ['Your Next Step', 'Starts Here'],
+    text: 'Explore top placement opportunities, connect with recruiters, and kickstart your career journey.',
+    cta: 'View Placements',
+    key: 'placement' as const,
+    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=80',
+  },
 ];
 
-const STACK = ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'TanStack Query', 'React Router', 'Node.js', 'Express 5', 'MongoDB', 'Socket.IO', 'Zod', 'JWT', 'Vitest', 'Docker', 'GitHub Actions'];
+const FEATURES = [
+  { key: 'cafe', icon: 'fa-utensils', chip: 'Cafe Orders', title: 'Cafe Orders', text: 'Browse menus and pre-order meals to skip the rush.' },
+  { key: 'faculty', icon: 'fa-chalkboard-user', chip: 'Faculty Availability', title: 'Faculty Availability', text: "Live status updates so you always know who's reachable." },
+  { key: 'placement', icon: 'fa-briefcase', chip: 'Placements', title: 'Placements', text: 'Opportunities, drives, and company listings in one hub.' },
+  { key: 'leave', icon: 'fa-file-signature', chip: 'Leave Form', title: 'Leave Forms', text: 'Submit and track leave requests digitally — zero paperwork.' },
+  { key: 'complaints', icon: 'fa-comment-dots', chip: 'Complaints', title: 'Complaints', text: 'Raise and resolve grievances with full transparency.' },
+  { key: 'maps', icon: 'fa-map', chip: 'Campus Map', title: 'Campus Maps', text: 'Navigate every building, lab, and room with ease.' },
+] as const;
+
+const DURATION = 6000;
+
+function Belt({ go }: { go: (key: (typeof SLIDES)[number]['key']) => (e: MouseEvent) => void }) {
+  const [index, setIndex] = useState(0);
+  const [progressKey, setProgressKey] = useState(0);
+  const timer = useRef<number | undefined>(undefined);
+
+  const goto = useCallback((i: number) => {
+    setIndex((i + SLIDES.length) % SLIDES.length);
+    setProgressKey((k) => k + 1);
+  }, []);
+
+  useEffect(() => {
+    window.clearInterval(timer.current);
+    timer.current = window.setInterval(() => goto(index + 1), DURATION);
+    return () => window.clearInterval(timer.current);
+  }, [index, goto]);
+
+  return (
+    <div className="slideshow-belt">
+      <div className="belt-track" style={{ transform: `translateX(-${index * 100}%)` }}>
+        {SLIDES.map((s, i) => (
+          <div key={s.tag} className={`belt-slide${i === index ? ' active' : ''}`}>
+            <div className="belt-slide-bg" style={{ backgroundImage: `url('${s.image}')` }} />
+            <div className="belt-content">
+              <span className="belt-tag">{s.tag}</span>
+              <h2>
+                {s.title[0]}
+                <br />
+                {s.title[1]}
+              </h2>
+              <p>{s.text}</p>
+              <a href="#" className="belt-cta" onClick={go(s.key)}>
+                {s.cta} <i className="fa-solid fa-arrow-right" />
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="belt-controls">
+        <button className="belt-arrow" aria-label="Previous slide" onClick={() => goto(index - 1)}>
+          &#10094;
+        </button>
+        <div className="belt-dots">
+          {SLIDES.map((s, i) => (
+            <div key={s.tag} className={`belt-dot${i === index ? ' active' : ''}`} onClick={() => goto(i)} />
+          ))}
+        </div>
+        <button className="belt-arrow" aria-label="Next slide" onClick={() => goto(index + 1)}>
+          &#10095;
+        </button>
+      </div>
+      <div key={progressKey} className="belt-progress belt-progress-run" style={{ animationDuration: `${DURATION}ms` }} />
+    </div>
+  );
+}
 
 export default function Landing() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const logout = useLogout();
+  const [scrolled, setScrolled] = useState(false);
+  const links = linksFor(user);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Protected route shield from v1: signed-out visitors get a toast, then the login page.
+  const go = (key: keyof typeof links) => (e: MouseEvent) => {
+    e.preventDefault();
+    if (!user && key !== 'maps' && key !== 'faculty') {
+      toast('Please login to continue', { icon: <i className="fa-solid fa-lock" /> });
+      window.setTimeout(() => navigate('/login', { state: { from: links[key] } }), 900);
+      return;
+    }
+    navigate(links[key]);
+  };
+
   return (
-    <div className="min-h-dvh bg-white dark:bg-slate-950">
-      <div className="relative overflow-hidden bg-slate-950">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_20%_-10%,rgba(99,102,241,0.45),transparent),radial-gradient(40rem_30rem_at_90%_10%,rgba(168,85,247,0.35),transparent)]" />
-        <header className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-          <Logo light />
-          <div className="flex items-center gap-2">
-            <a href="https://github.com/Tushar700181/final_fsd" target="_blank" rel="noreferrer" className="hidden items-center gap-2 rounded-xl px-3 py-2 text-sm text-slate-300 hover:text-white sm:flex">
-              <Code2 className="size-4" /> Source
+    <div className="v1-landing">
+      <nav className={`navbar${scrolled ? ' scrolled' : ''}`} id="navbar">
+        <div className="logo">
+          One<span>Campus</span>
+        </div>
+        <ul className="nav-links">
+          <li><a href={links.cafe} onClick={go('cafe')}>Cafe</a></li>
+          <li><a href={links.faculty} onClick={go('faculty')}>Faculty</a></li>
+          <li><a href={links.placement} onClick={go('placement')}>Placement</a></li>
+          <li><a href={links.leave} onClick={go('leave')}>Leave</a></li>
+          <li><a href={links.complaints} onClick={go('complaints')}>Complaints</a></li>
+          <li><a href={links.maps} onClick={go('maps')}>Maps</a></li>
+          <li id="auth-item" className="auth-item">
+            {user ? (
+              <>
+                <a href="#" id="auth-btn" aria-label="Account menu" onClick={(e) => e.preventDefault()}>
+                  <i className="fa-solid fa-circle-user" style={{ fontSize: '1.4rem', color: 'var(--gold)' }} />
+                </a>
+                <div className="profile-dropdown">
+                  <div className="dropdown-header">
+                    <p className="user-name">{user.fullName}</p>
+                    <p className="user-role">{user.role === 'cafe' ? `cafe · ${user.cafeName}` : user.department ? `${user.role} · ${user.department}` : user.role}</p>
+                  </div>
+                  <Link to={links.profile} className="dropdown-link">
+                    <i className="fa-regular fa-user" /> {user.role === 'cafe' ? 'Dashboard' : 'Profile'}
+                  </Link>
+                  {user.role === 'student' && (
+                    <>
+                      <Link to="/cafe/orders" className="dropdown-link">
+                        <i className="fa-solid fa-receipt" /> My Orders
+                      </Link>
+                      <Link to="/complaints" className="dropdown-link">
+                        <i className="fa-solid fa-ticket-simple" /> My Complaints
+                      </Link>
+                      <Link to="/leave" className="dropdown-link">
+                        <i className="fa-solid fa-file-signature" /> Leave History
+                      </Link>
+                    </>
+                  )}
+                  {user.role === 'faculty' && (
+                    <Link to="/profile/schedule" className="dropdown-link">
+                      <i className="fa-solid fa-calendar-days" /> My Schedule
+                    </Link>
+                  )}
+                  {user.role === 'admin' && user.department === 'Academic' && (
+                    <>
+                      <Link to="/faculty/admin" className="dropdown-link">
+                        <i className="fa-solid fa-chalkboard-user" /> Faculty Admin
+                      </Link>
+                      <Link to="/admin" className="dropdown-link">
+                        <i className="fa-solid fa-user-graduate" /> Semester Tools
+                      </Link>
+                    </>
+                  )}
+                  <div className="dropdown-divider" />
+                  <button onClick={logout} className="dropdown-link logout-link">
+                    <i className="fa-solid fa-right-from-bracket" /> Logout
+                  </button>
+                </div>
+              </>
+            ) : (
+              <Link to="/login" id="auth-btn" className="login-state">
+                Login
+              </Link>
+            )}
+          </li>
+        </ul>
+      </nav>
+
+      <section className="hero">
+        <p className="hero-eyebrow">Your campus, simplified</p>
+        <h1 className="hero-title">
+          Everything you need,
+          <br />
+          <em>all in one place.</em>
+        </h1>
+        <p className="hero-subtitle">From cafe orders to faculty schedules — OneCampus unifies your academic life into a single, seamless experience.</p>
+        <div className="hero-actions">
+          {user ? (
+            <a href={links.cafe} className="btn-primary" onClick={go('cafe')}>
+              Hi {user.fullName.split(' ')[0]}, order food
             </a>
-            <Link to={user ? '/app' : '/login'}>
-              <Button variant="secondary" className="border-white/20 bg-white/10 text-white hover:bg-white/20 dark:bg-white/10">
-                {user ? 'Open app' : 'Sign in'}
-              </Button>
+          ) : (
+            <Link to="/login" className="btn-primary">
+              Get Started
             </Link>
-          </div>
-        </header>
-
-        <section className="relative mx-auto max-w-6xl px-6 pt-16 pb-28 text-center sm:pt-24">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-slate-300">
-            <Radio className="size-3.5 text-emerald-400" /> Real-time · role-based · full-stack
-          </span>
-          <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
-            Everything on campus, <span className="bg-gradient-to-r from-brand-300 to-fuchsia-300 bg-clip-text text-transparent">in one place.</span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300">
-            OneCampus brings food ordering, complaints, hostel leaves, faculty availability and placements together for students, faculty, admins and vendors.
-          </p>
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link to="/login">
-              <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100">
-                Try the live demo <ArrowRight className="size-4" />
-              </Button>
-            </Link>
-            <span className="text-sm text-slate-400">One-click sign-in as any role. No sign-up needed.</span>
-          </div>
-        </section>
-      </div>
-
-      <section className="relative z-10 mx-auto -mt-14 max-w-6xl px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="card p-6 transition hover:-translate-y-0.5 hover:shadow-md">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10">
-                <Icon className="size-5" />
-              </div>
-              <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{text}</p>
-            </div>
+          )}
+          <a href="#features" className="btn-outline">
+            Explore Features
+          </a>
+        </div>
+        <div className="quick-grid">
+          {FEATURES.map((f) => (
+            <a key={f.key} href={links[f.key]} className="quick-chip" onClick={go(f.key)}>
+              <i className={`fa-solid ${f.icon}`} /> {f.chip}
+            </a>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl font-semibold tracking-tight">Built like a production app</h2>
-            <ul className="mt-6 space-y-4 text-slate-600 dark:text-slate-300">
-              {[
-                'Signed JWT sessions in httpOnly cookies, with role and department based access on every route.',
-                'Every request body validated with Zod. Prices and totals are always computed on the server.',
-                'Socket.IO pushes order, complaint, leave and appointment updates to the right people instantly.',
-                'Uploads (avatars, resumes) stored in MongoDB GridFS, so they survive redeploys.',
-                'Integration tests against a real MongoDB run in GitHub Actions on every push.',
-              ].map((t) => (
-                <li key={t} className="flex gap-3">
-                  <ShieldCheck className="mt-0.5 size-5 shrink-0 text-emerald-500" /> {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="card p-6">
-            <p className="text-sm font-medium text-slate-500">Tech stack</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {STACK.map((s) => (
-                <span key={s} className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-800">
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
+      <div className="section-divider">
+        <div className="divider-line" />
+        <span>Highlights</span>
+        <div className="divider-line right" />
+      </div>
+
+      <Belt go={go} />
+
+      <section className="features-strip" id="features">
+        <div className="features-grid">
+          {FEATURES.map((f) => (
+            <a key={f.key} href={links[f.key]} className="feature-card" onClick={go(f.key)}>
+              <div className="feature-icon">
+                <i className={`fa-solid ${f.icon}`} />
+              </div>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </a>
+          ))}
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
-        OneCampus · All people and data in the demo are fictional.
+      <footer className="footer">
+        <div className="footer-logo">
+          One<span>Campus</span>
+        </div>
+        <p>
+          Unified Student Portal &mdash; &copy; {new Date().getFullYear()} ·{' '}
+          <a href="https://github.com/Tushar700181/final_fsd" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>
+            Source on GitHub
+          </a>
+        </p>
       </footer>
     </div>
   );
