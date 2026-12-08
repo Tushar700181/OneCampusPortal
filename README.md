@@ -28,7 +28,7 @@ OneCampus gives every person on campus one sign-in and the tools for their role.
 |---|---|
 | **Student** | Order food and track it live, rate dishes, raise complaints, apply for hostel leave, see which faculty are free right now, book appointments, apply to placement drives with a PDF resume |
 | **Faculty** | Live status that students see (auto from timetable, or manual override), accept or decline appointment requests, add personal busy blocks |
-| **Cafe vendor** | Kanban kitchen board where new orders pop in live, move orders through Accepted → Cooking → Ready → Delivered, manage the menu and sold-out items, see today's revenue and best sellers |
+| **Cafe vendor** | Live orders table where new orders pop in over WebSockets, move orders through Accepted → Preparing → Ready → Delivered, manage the menu and sold-out items, see today's revenue and best sellers |
 | **Hostel / Mess / Academic admin** | Complaint queue for their own office only, hostel leave approvals, campus overview, timetable editor with room-clash detection, semester promotion and graduation |
 | **Placement officer** | Post drives, review applicants and download resumes, bulk import drives, alumni and past offers from CSV, statistics computed live |
 
@@ -38,18 +38,18 @@ OneCampus gives every person on campus one sign-in and the tools for their role.
 
 | | |
 |---|---|
-| <img src="docs/screenshots/menu.webp" alt="Cafe menu" /> **Cafe menu** with categories, veg filter, ratings and favourites | <img src="docs/screenshots/vendor-board.webp" alt="Vendor kitchen board" /> **Kitchen board** for vendors, updated live over WebSockets |
+| <img src="docs/screenshots/menu.webp" alt="Cafe menu" /> **Cafe menu** with categories, veg filter, ratings and favourites | <img src="docs/screenshots/vendor-board.webp" alt="Vendor kitchen board" /> **Vendor dashboard** with live orders, updated over WebSockets |
 | <img src="docs/screenshots/orders.webp" alt="Order tracking" /> **Order tracking** where each step arrives in real time | <img src="docs/screenshots/faculty.webp" alt="Faculty availability" /> **Who's free now**, worked out from timetables and status |
 | <img src="docs/screenshots/faculty-timetable.webp" alt="Faculty timetable" /> **Timetable** where students tap a free slot to request a meeting | <img src="docs/screenshots/placement-stats.webp" alt="Placement statistics" /> **Placement statistics** aggregated in MongoDB |
 | <img src="docs/screenshots/leave-approvals.webp" alt="Leave approvals" /> **Hostel leave approvals** for the warden | <img src="docs/screenshots/timetable-editor.webp" alt="Timetable editor" /> **Timetable editor** that rejects room clashes |
-| <img src="docs/screenshots/dark-checkout.webp" alt="Dark mode checkout" /> **Dark mode** and checkout | <img src="docs/screenshots/login.webp" alt="Login with demo roles" /> **One-click demo** sign-in for every role |
+| <img src="docs/screenshots/profile.webp" alt="Faculty schedule in the profile" /> **Faculty schedule**: status override, appointment requests, personal blocks | <img src="docs/screenshots/login.webp" alt="Login with demo roles" /> **One-click demo** sign-in for every role |
 
 ## Architecture
 
 ```mermaid
 flowchart LR
   subgraph Browser
-    UI[React 19 + TypeScript<br/>TanStack Query · React Router<br/>Tailwind CSS]
+    UI[React 19 + TypeScript<br/>TanStack Query · React Router<br/>original v1 page designs]
   end
   subgraph Server[Node.js server]
     API[Express 5 REST API<br/>Zod validation · JWT auth<br/>role + department guards]
@@ -80,7 +80,7 @@ flowchart LR
 
 ## Tech stack
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, TanStack Query, React Router, React Hook Form + Zod, Recharts, Socket.IO client, Sonner toasts, dark mode, code-split routes
+- **Frontend:** React 19, TypeScript, Vite, TanStack Query, React Router, Socket.IO client, Sonner toasts, code-split routes. Each module keeps its original v1 design (scoped CSS per page, Font Awesome, self-hosted fonts); the placement and leave modules use Tailwind CSS v4 as they did in v1. Charts are hand-built SVG
 - **Backend:** Node.js 22, Express 5, TypeScript, MongoDB native driver (aggregation pipelines, indexes, GridFS), Zod, JSON Web Tokens, bcrypt, Socket.IO, helmet, express-rate-limit, pino logging
 - **Quality:** Vitest + Supertest integration tests against a real MongoDB, strict TypeScript on both sides
 - **DevOps:** multi-stage Dockerfile, docker-compose, GitHub Actions CI (type-check, tests with a MongoDB service, build, Docker build), Render blueprint
@@ -126,8 +126,8 @@ The integration suite covers login and cookies, the removed impersonation hole, 
 
 ```
 client/                 React app (Vite)
-  src/pages/            one folder per module: cafe, vendor, faculty, complaints, leaves, placements, admin
-  src/components/       UI kit, layout, timetable grid, order tracker
+  src/pages/            one folder per module: cafe, vendor, faculty, complaints, leaves, placements, profile, admin
+  src/v1/               the original v1 stylesheets, scoped to each page so they never clash
   src/lib/              API client, auth context, cart, realtime hook
   public/maps/          interactive campus map (carried over from v1)
 server/                 Express API (TypeScript)
