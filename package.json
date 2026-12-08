@@ -1,27 +1,19 @@
 {
-  "name": "onecampus_ver3",
-  "version": "1.0.0",
-  "description": "",
-  "main": "src/server.js",
+  "name": "onecampus",
+  "version": "2.0.0",
+  "private": true,
+  "description": "OneCampus: a real-time campus super-app (food ordering, complaints, hostel leave, faculty availability, placements).",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "seed": "node scripts/seed_db.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "install:all": "npm ci --prefix server && npm ci --prefix client",
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "start": "npm start --prefix server",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npx --prefix client tsc -b client"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "dotenv": "^17.3.1",
-    "express": "^5.2.1",
-    "mongodb": "^7.1.0",
-    "multer": "^2.1.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
-  }
+  "engines": { "node": ">=20" },
+  "license": "MIT"
 }

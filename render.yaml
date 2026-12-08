@@ -1,0 +1,17 @@
+# One-click deploy on Render (free): New → Blueprint → pick this repo.
+# You only need to paste a MongoDB Atlas connection string for MONGO_URI.
+services:
+  - type: web
+    name: onecampus
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "1"
+      - key: CLIENT_ORIGIN
+        value: https://onecampus.onrender.com
