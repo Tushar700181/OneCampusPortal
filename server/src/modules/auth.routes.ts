@@ -14,11 +14,14 @@ import { ADMIN_DEPARTMENTS, type UserDoc } from '../types.js';
 
 export const authRouter = Router();
 
+const signupLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: env.NODE_ENV === 'test' ? 1000 : 20, standardHeaders: 'draft-8', legacyHeaders: false });
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: env.NODE_ENV === 'test' ? 1000 : 20,
   standardHeaders: 'draft-8',
   legacyHeaders: false,
+  // Only failed attempts count, so people trying the demo accounts never lock each other out.
+  skipSuccessfulRequests: true,
   message: { success: false, message: 'Too many attempts. Please wait a few minutes and try again.' },
 });
 
@@ -63,7 +66,7 @@ const signupKeys: Record<string, string | undefined> = {
   cafe: env.VENDOR_SIGNUP_KEY,
 };
 
-authRouter.post('/signup', authLimiter, validate(signupSchema), async (req, res) => {
+authRouter.post('/signup', signupLimiter, validate(signupSchema), async (req, res) => {
   const body = req.body as z.infer<typeof signupSchema>;
   const requiredKey = signupKeys[body.role];
   if (requiredKey && body.signUpKey !== requiredKey) throw unauthorized(`Invalid ${body.role} verification key`);
@@ -148,6 +151,7 @@ authRouter.patch('/me', requireAuth, validate(profileSchema), async (req, res) =
 const changePasswordSchema = z.object({ currentPassword: z.string(), newPassword: password });
 authRouter.post('/me/password', requireAuth, validate(changePasswordSchema), async (req, res) => {
   const user = me(req);
+  if (env.DEMO_MODE && user.email.endsWith('@onecampus.demo')) throw badRequest('Demo accounts are shared, so their password can’t be changed');
   if (!(await verifyPassword(req.body.currentPassword, user.password))) throw badRequest('Current password is incorrect');
   await collections.users().updateOne({ _id: user._id }, { $set: { password: await hashPassword(req.body.newPassword), updatedAt: new Date() } });
   res.json({ success: true, message: 'Password updated' });
