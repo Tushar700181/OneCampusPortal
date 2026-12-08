@@ -1,0 +1,28 @@
+# docker compose up --build   →   http://localhost:4000  (demo data is seeded on first start)
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+    environment:
+      MONGO_URI: mongodb://mongo:27017/onecampus
+      JWT_SECRET: ${JWT_SECRET:-local-docker-secret-change-me}
+      CLIENT_ORIGIN: http://localhost:4000
+      DEMO_MODE: "1"
+
+volumes:
+  mongo-data:
